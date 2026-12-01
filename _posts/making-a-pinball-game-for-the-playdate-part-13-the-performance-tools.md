@@ -1,6 +1,6 @@
 ---
 s3_path: devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools
-title: 'Making a pinball game for Playdate: Part 13, the performance hunt'
+title: 'Making a pinball game for Playdate: Part 13, the performance tools'
 tags:
   - pinball
   - devils-on-the-moon-pinball
@@ -9,9 +9,9 @@ tags:
   - profiler
   - performance
   - sampler
-excerpt: How to optimize a game for the playdate?
-publish: false
-date: 2026/09/21
+excerpt: What tools do you have when you try to optimize a game for the Playdate?
+publish: true
+date: 2026/12/01
 cover:
   url: https://media.amano.games/spall.png
 authors:
@@ -24,62 +24,81 @@ mastodon:
   postId: ''
 ---
 
-If you have developed a game on the Playdate you might have got to the point where you start having performance issues.
+Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
 
-This also tends to happen at the worst possible time, when you are trying to finish your game and adding all the content that you had planned. And if you have been doing this game for I don't know [two years](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-01-the-language) It will be really hard to figure out what to optimize.
+If you enjoy this article consider [wishlisting our game on Steam!](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) I will talk more about the PC version of the game in later logs, but every wishlist helps.
 
-This has happened to us before with [Pullfrog Deluxe](https://play.date/games/pullfrog/) we where adding the last couple of ideas we had for special blocks, and with the last one it was a little too much for the Playdate.
+---
 
-It's easy to happen to you even if you have experience doing games elsewhere like mobile or PC. Hardware now a days is so fast that you can almost always do the naive thing with your small indie 2D game. Well the Playdate even though it's CPU is not slow. Is not infinite power fast. And I think it's one of the most common issues that happen when you start developing games for it.
+If you have developed a game on the [Playdate](https://play.date/) you might have got to the point where you start having performance issues.
+
+This also tends to happen at the _worst_ possible time, when you are trying to finish your game and adding all the content that you had planned. And if you have been making this game for, I don't know, [two years](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-01-the-language), it can be really hard to figure out what to optimize.
+
+This has happened to us before with [Pullfrog Deluxe](https://play.date/games/pullfrog/). We were adding the last couple of ideas we had for _special blocks_, and with the last one it was a little too much for the Playdate.
+
+![starblock-with-text-export.gif](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/starblock-with-text-export.gif)
+
+It's something that can happen to you even if you have experience doing games elsewhere like mobile or PC.
+
+Hardware nowadays is so fast that you can almost always do the naive thing with your small indie 2D game. Well, the Playdate's CPU, even though it's not slow, isn't infinitely fast. And I think it's one of the most common issues that happen when you start developing games for it.
 
 # The sampler
 
-There are a couple of tools you can use. You can use the sampler which tells you how many times a function has ran. It is common that you missed something and a function is running way more times than what you thought it was going to.
+There are a couple of tools you can use. I talked a little about them in my [previous post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-06-the-profiler) about profiling.
 
-For us for example we saw that the `mem_set` function was running way more times than what I expected.
+One tool I always have a hard time using is the sampler which tells you how many times a function has run. It's common to have a function that is running way more times than you expected.
+
+For example on our game we saw that the `mem_set` function was running way more times than we expected.
 
 ![sampler.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/sampler.png)
 
-Our physics system runs 4 times on every frame. One thing you need to do in a physics system is to collect colliding pairs. You do your broad collision detection and mark which entities are colliding with who. One thing you want to avoid is checking the same pair multiple times so you need some bookkeeping that is cheaper than your broad collision detection. One way of doing it is using a bit flags. You can read a more in depth explanation on the book [Real time collision](https://realtimecollisiondetection.net/books/rtcd/) detection in the section _Avoid retesting_.
+Our physics system runs 4 times on every frame. One thing you need to do in a physics system is to **collect colliding pairs**.
 
-How it works is you generate a bit array that can hold a bit per entity pair, so when you get a pair of entities you want to check first you check if their pair bit is set, and if it is you can skip doing the full test, if not you do the full test and then set the bit.
+You do your [broad collision detection](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-05-the-spatial-partition) and mark which entities are colliding with who.
 
-Simple and effective. Well as the game grew and we created more entities we ended up with around 450, this means that our bit array needed to be `450 * 449 / 2 = 101025 bits` create and clear this array every frame and we are clearing **~56KiB** of memory every frame. I skipped the last part on that books chapter but the warning was there!
+One thing you want to avoid is checking the same pair multiple times so you need some bookkeeping that is cheaper than your broad collision detection. One way of doing it is using _bit flags_. You can read a more in depth explanation in the book [Real-Time Collision Detection](https://realtimecollisiondetection.net/books/rtcd/) in the section _Avoid retesting_.
+
+It works like this: you generate a bit array that can hold a bit per entity pair. When you get a pair of entities you want to check, **first** you check if their pair bit is set. If it is, you can skip the full test. If not, you do the full test and then mark the bit.
+
+_Simple and effective_. Well as the game grew and we created more entities we ended up with around 450, this means that our bit array needed to be `450 * 449 / 2 = 101025 bits`. We create and clear this array every physics frame so 4 times every frame, we end up clearing **~49KiB** of memory every frame. I skipped the last part in that book's chapter but the warning was there!
 
 > _Even for a modest number of objects, this operation now quickly becomes very expensive._
 
-There are other options to do this like keeping a timestamp on each body and each time we do a query making sure the timestamp equals the query timestamp but after thinking about it for a bit, in our game we only have colliding pairs between balls and bodies and we have a single ball. Sure I would like to be able to add multi ball to our game or any other table but then again it would be 3 balls at most, so I decided to just keep a small linear array and scan it every time we need to check if those pairs are already present.
+Another option the book recommends is to keep a timestamp on each body and each time we do a query we make sure the timestamp equals the query timestamp.
 
-No more memory clearing and we gain a fair bit of perfomance there.
+After thinking about it for a **bit**, in our game we only have colliding pairs between balls and bodies and we have a single ball. Sure I would like to be able to add _multiball_ to our game or any other table but then again it would be 3 balls at most, so I decided to just keep a small linear array and scan it every time we need to check if those pairs are already present.
 
-The problem is we know the game runs faster, we have a simple FPS counter and you can see the graph on the resource view of the Playdate SDK but it's hard to measure how fast. Or even worse if somehow something else became slower because of your change.
+No more memory clearing and we gained a fair bit of performance there.
+
+The problem is, we know the game runs faster, we have a simple FPS counter and you can see the graph on the resource view of the Playdate SDK but it's hard to measure how fast. Or, even worse, whether something else became slower because of your change.
 
 ![device-info.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/device-info.png)
 
-# The profiler
+# The profiler, again
 
-To mesure this one tool you can use is a profiler. The problem is that there is no builtin profiler for the Playdate. And any of the existing solutions tend to be too big for it.
+To measure this one tool you can use is a profiler. The problem is that there is no built-in profiler for the Playdate. And the existing solutions tend to be too big for it.
 
-There are also nuance differences on profilers that I didn't realized before stating this project. What I have always used before this in other projects is what is called a Sampling profiler, an automated tool that mesures the code that you already have by interrupting the process and measuring automatically how long each part of your code took. Another type is instrumentation profiling where you manually add zones to your code to mesure specific areas you are interested in.
+There are also nuanced differences between profilers that I didn't realize before starting this project.
 
-Each of them has it's own pros and cons. For example the biggest and most obvious pro for the sampling profiler is that you don't really need to do much to gain a lot of information about your game code. You just run your game, play for a bit, and then go to the profiler and analyze the data that it captured. But this was really hard on the Playdate even if wanted to code my own, you don'have the permissions you would need to modify how a process runs on the playdate. So a sampling profiler would only be possible my desktop computer using the simulator, but that will be almost useless as the Playdate limitations are really hard to emulate on desktop.
+What I have always used before in other projects is what is called a _sampling profiler_, an automated tool that measures the code that you already have by interrupting the process and measuring how long each part of your code took.
 
-The instrumentation profiler seems more feasible because I can manually edit my code and add the zones to where I thought the game was being slow.
+Another type is an _instrumentation_ profiler where you manually add zones to your code to measure specific areas you are interested in.
 
-There are a couple of profilers I knew about and wanted to try. Even if I only managed to profile on desktop to start, the cost of doing it is so low even if it gives my any small insight it will be worth it.
+Each of them has its own pros and cons. For example the biggest and most obvious pro for the sampling profiler is that you don't really need to do much to gain a lot of information about your game code. You just run your game, play for a bit, and then go to the profiler and analyze the data that it captured.
 
-First I started reading the docs for the [Tracy](https://tracy.nereid.pl/) profiler but quickly realized that to be able to use the instrumentation API I needed to compile the project using C++, and I didn't want to get in to that rat hole.
+But this was really hard to do on the Playdate, you don't have the permissions you would need to modify how a process runs.
+The instrumentation profiler seemed more feasible because I could manually edit my code and add the zones where I thought the game was being slow.
 
-I found the wonderful [Spall](https://gravitymoth.com/spall/spall-web.html) profiler which had a single header implementation with a simple API that I could provide my own memory and functions for reading and writing files.
-
-This looked promising!
+I already talked about the options for instrumentation profilers in my [previous post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-06-the-profiler) and we ended up using [Spall](https://gravitymoth.com/spall/spall-web.html) for a couple of months at the start of the project.
 
 ![spall.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/spall.png)
 
-When I did this for the firs time, the project didn't have that many things going around so it wasn't that hard to start adding zones everywhere, I also made the mistake of trying to measure a lot of small function, I wanted to replicate the overview that a instrumentation profiler could give thinking that the hard part was adding the instrumentation code but I could just spend a couple of hours doing it.
+At first the project didn't have that many things going on so it wasn't that hard to start adding zones everywhere, I also made the mistake of trying to measure a lot of small functions. I wanted to replicate the overview that a sampling profiler could give thinking the only cost was adding the instrumentation code, which would just take a couple of hours.
 
-Turns out that a sampling profiler can mesure all the functions because they use low level API that allow them to collect a lot of data really fast, but on a instrumentation profiler a lot of times the instrumentation code could be slower than the small functions I wanted to measure and adding a lot of noise to the report.
+Turns out that a sampling profiler can measure all the functions because they use low-level APIs that allow them to collect a lot of data really fast, but with an instrumentation profiler a lot of times the instrumentation code was slower than the small functions I wanted to measure, which added a lot of noise to the report.
 
-Another issue was that how Spall works is that you pass a memory buffer and it fills it with as much data as possible and when it's filled it writes to disk the data and starts filling the buffer again. Well the Playdate is quite slow writing data to disk and if you try to mesure a lot of zones then the memory buffer fills quickly. So I could mesure around 5 seconds of data before the game slowing to a crawl and then the data wasn't useful at all.
+Another issue that I was having was with how Spall works, you pass a memory buffer and it fills it with as much data as possible and when it's filled it writes the data to disk and starts filling the buffer again. Turns out, the Playdate is quite slow writing data to disk and if you try to measure a lot of zones then the memory buffer fills quickly. So I could measure around 5 seconds of data before the game slowed to a crawl and then the data wasn't useful at all.
 
-So there was nothing else to do than to write our own profiler.
+So there was nothing left to do but write our own profiler.
+
+But this post is a little bit long already, so once again, [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) and see you on the next adventure.
