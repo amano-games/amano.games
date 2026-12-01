@@ -13,7 +13,7 @@ excerpt: What tools do you have when you try to optimize a game for the Playdate
 publish: true
 date: 2026/12/01
 cover:
-  url: https://media.amano.games/spall.png
+  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/spall.png
 authors:
   - name: Mario
     url: https://merveilles.town/@mario_afk
