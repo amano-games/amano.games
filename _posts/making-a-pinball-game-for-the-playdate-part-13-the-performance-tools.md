@@ -11,7 +11,7 @@ tags:
   - sampler
 excerpt: What tools do you have when you try to optimize a game for the Playdate?
 publish: true
-date: 2026/12/01
+date: 2026-12-01
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/spall.png
 authors:
@@ -21,7 +21,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117713755704120703'
 ---
 
 Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
