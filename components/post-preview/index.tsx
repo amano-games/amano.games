@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Box from 'components/box';
 import Markdown from 'components/markdown';
 import PostAuthors from 'components/post-authors';
+import { archiveTagHref } from 'lib/archive';
 import type { Author, PostCover } from 'types/post';
 import './styles.css';
 
@@ -69,7 +70,11 @@ function PostPreview({
         {tags.length > 0 ? (
           <div className="c-post-preview-tags">
             {tags.map((tag) => {
-              return <span key={tag}>#{tag}</span>;
+              return (
+                <Link key={tag} href={archiveTagHref(tag)}>
+                  #{tag}
+                </Link>
+              );
             })}
           </div>
         ) : null}

@@ -14,7 +14,7 @@
   margin-bottom: var(--spacing-02);
 }
 
-.c-post-content a {
+.c-post-content a:hover {
   color: var(--yellow);
 }
 
@@ -44,6 +44,15 @@
   align-items: center;
   justify-content: flex-start;
   gap: var(--spacing-01);
+}
+
+.c-post-tags a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.c-post-tags a:hover {
+  color: var(--yellow);
 }
 
 @media screen and (max-width: 900px) {

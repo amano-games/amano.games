@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Box from 'components/box';
 import Markdown from 'components/markdown';
 import PostAuthors from 'components/post-authors';
+import { archiveTagHref } from 'lib/archive';
 import type { Author } from 'types/post';
 import './styles.css';
 
@@ -61,7 +62,11 @@ function Post({
         {tags.length > 0 ? (
           <Box className="c-post-tags">
             {tags.map((tag) => {
-              return <span key={tag}>#{tag}</span>;
+              return (
+                <Link key={tag} href={archiveTagHref(tag)}>
+                  #{tag}
+                </Link>
+              );
             })}
           </Box>
         ) : null}

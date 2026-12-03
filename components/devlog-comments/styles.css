@@ -21,20 +21,5 @@
 }
 
 .c-devlog-comments-action {
-  cursor: pointer;
-  border: 0;
   margin: auto;
-  font-weight: bold;
-  text-decoration: none;
-  max-width: max-content;
-  text-align: center;
-  color: var(--black);
-  background-color: var(--yellow);
-  border-radius: var(--spacing-04);
-  padding: var(--spacing-01) var(--spacing-02);
-  transition: background-color 0.2s ease;
-}
-
-.c-devlog-comments-action:hover {
-  background-color: var(--white);
 }

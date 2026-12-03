@@ -2,12 +2,12 @@ import Link from 'next/link';
 import Markdown from 'components/markdown';
 import PostPreview from 'components/post-preview';
 
-import { twitter } from 'lib/site';
+import { devlogSubscribeInfo } from 'lib/site';
 import type { Post } from 'types/post';
+
 import './styles.css';
 
-const info = `You can subscribe via [RSS](/rss/feed.xml) or follow us [@${twitter}
-          ](https://twitter.com/${twitter})`;
+const OTHER_POSTS_MAX = 6;
 
 type Props = {
   currentSlug?: string;
@@ -15,9 +15,10 @@ type Props = {
 };
 
 function DevlogOtherPosts({ allPosts = [], currentSlug }: Props) {
-  const other = allPosts.filter(
-    (post) => post.slug !== currentSlug && post.publish
-  );
+  const other = allPosts
+    .filter((post) => post.slug !== currentSlug && post.publish)
+    .slice(0, OTHER_POSTS_MAX);
+
   return (
     <div className="c-devlog-other-posts-keep-reading-wrapper wrapper">
       <div className="c-devlog-other-posts-keep-reading">
@@ -25,19 +26,16 @@ function DevlogOtherPosts({ allPosts = [], currentSlug }: Props) {
           <h1 className="c-devlog-other-posts-keep-reading-title">
             Other Posts
           </h1>
-          <Link
-            className="c-devlog-other-posts-keep-reading-archive"
-            href="/devlog/archive"
-          >
+          <Link className="c-pill-button" href="/devlog/archive">
             Archive
           </Link>
         </header>
         <Markdown className="c-devlog-other-posts-keep-reading-info -inverted">
-          {info}
+          {devlogSubscribeInfo}
         </Markdown>
       </div>
 
-      <div className="c-devlog-other-posts-grid wrapper">
+      <div className="c-devlog-other-posts-grid">
         {other.map((item) => {
           return <PostPreview {...item} key={item.slug} />;
         })}

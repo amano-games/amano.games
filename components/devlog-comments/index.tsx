@@ -62,7 +62,7 @@ function DevlogComments({ host, postId, username }: Props) {
             )}
           </div>
           <a
-            className="c-devlog-comments-action"
+            className="c-pill-button c-devlog-comments-action"
             rel="external nofollow noopener noreferrer"
             target="_blank"
             href={`https://${host}/@${username}/${postId}`}
@@ -77,7 +77,7 @@ function DevlogComments({ host, postId, username }: Props) {
             setIsLoading(true);
             setLoadComments(true);
           }}
-          className="c-devlog-comments-action"
+          className="c-pill-button c-devlog-comments-action"
           disabled={isLoading}
         >
           {isLoading ? 'Loading...' : 'Load comments from Mastodon'}

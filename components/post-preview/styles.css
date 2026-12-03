@@ -77,9 +77,15 @@
   text-overflow: ellipsis;
 }
 
-.c-post-preview-tags span {
+.c-post-preview-tags a {
   white-space: nowrap;
   margin-right: var(--spacing-01);
+  color: inherit;
+  text-decoration: none;
+}
+
+.c-post-preview-tags a:hover {
+  color: var(--yellow);
 }
 
 @supports (aspect-ratio: 1) {

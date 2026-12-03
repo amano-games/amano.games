@@ -1,13 +1,18 @@
 .c-newsletter-signup-form {
+  /* hCaptcha's widget is a fixed 303px wide */
+  --captcha-width: 303px;
+
   width: 100%;
   display: flex;
   flex-flow: column;
   gap: var(--spacing-h);
-  align-items: flex-end;
+  align-items: center;
 }
 
 .c-newsletter-signup-form-fields-wrapper {
-  width: 100%;
+  box-sizing: border-box;
+  width: var(--captcha-width);
+  max-width: 100%;
   display: flex;
   flex-flow: row;
   align-items: center;
@@ -29,6 +34,7 @@
 
 .c-newsletter-signup-form input {
   width: 100%;
+  min-width: 0;
   color: var(--white);
   flex: 1 1 auto;
   background: transparent;

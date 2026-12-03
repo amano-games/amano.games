@@ -41,11 +41,15 @@
 }
 
 .c-layout-devlog-posts {
-  padding-top: var(--spacing-10);
+  padding-top: var(--spacing-02);
   padding-bottom: var(--spacing-10);
   display: flex;
   flex-flow: column;
   gap: var(--spacing-06);
+}
+
+.c-layout-devlog-posts a:not(.c-pill-button):hover {
+  color: var(--yellow);
 }
 
 @media screen and (max-width: 900px) {

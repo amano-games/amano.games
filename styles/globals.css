@@ -187,6 +187,24 @@ time {
   padding: 0 !important;
 }
 
+.c-pill-button {
+  cursor: pointer;
+  border: 0;
+  font-weight: bold;
+  text-decoration: none;
+  max-width: max-content;
+  text-align: center;
+  color: var(--black);
+  background-color: var(--yellow);
+  border-radius: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-02);
+  transition: background-color 0.2s ease;
+}
+
+.c-pill-button:hover {
+  background-color: var(--white);
+}
+
 @media screen and (max-width: 900px) {
   .wrapper {
     padding-left: 0.5rem;
