@@ -20,7 +20,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117719692741286931'
 ---
 
 Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/). This post is a [continuation on my previous post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools) on how we improved performance for the Playdate version of the game.
