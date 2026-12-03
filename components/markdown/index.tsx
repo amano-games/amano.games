@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { gruvboxDark as dark } from 'react-syntax-highlighter/dist/cjs/styles/hljs';
 import remarkGfm from 'remark-gfm';
+import slugify from 'slugify';
 import { isValidElement } from 'react';
 
 import RichText from 'components/rich-text';
@@ -129,6 +130,46 @@ function renderLinkExternalBlank({
   );
 }
 
+function nodeTextGet(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(nodeTextGet).join('');
+  }
+  if (isValidElement(node)) {
+    return nodeTextGet((node.props as { children?: ReactNode }).children);
+  }
+  return '';
+}
+
+type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
+function headingRendererCreate(slugs: Map<string, number>) {
+  return (Tag: HeadingTag) =>
+    function renderHeading({
+      node: _node,
+      children,
+      ...props
+    }: {
+      node?: unknown;
+      children?: ReactNode;
+    }) {
+      const base =
+        slugify(nodeTextGet(children), { lower: true, strict: true }) ||
+        'section';
+      const count = slugs.get(base) ?? 0;
+      slugs.set(base, count + 1);
+      const id = count === 0 ? base : `${base}-${count}`;
+
+      return (
+        <Tag id={id} className="c-markdown-heading" {...props}>
+          <a href={`#${id}`}>{children}</a>
+        </Tag>
+      );
+    };
+}
+
 type Props = {
   children?: string | null;
   className?: string;
@@ -136,6 +177,9 @@ type Props = {
 
 function Markdown({ children = null, className }: Props) {
   const customClassName = classNames('c-markdown', className);
+  // Repeated titles get unique ids (title, title-1, ...)
+  const headingSlugs = new Map<string, number>();
+  const renderHeading = headingRendererCreate(headingSlugs);
 
   return (
     <RichText className={customClassName}>
@@ -146,6 +190,12 @@ function Markdown({ children = null, className }: Props) {
           code: renderCode,
           del: renderSpoiler,
           a: renderLinkExternalBlank,
+          h1: renderHeading('h1'),
+          h2: renderHeading('h2'),
+          h3: renderHeading('h3'),
+          h4: renderHeading('h4'),
+          h5: renderHeading('h5'),
+          h6: renderHeading('h6'),
         }}
       >
         {children}

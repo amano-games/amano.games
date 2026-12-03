@@ -12,6 +12,14 @@
   text-decoration-style: dotted;
 }
 
+.c-markdown .c-markdown-heading > a {
+  color: inherit;
+}
+
+.c-markdown-heading {
+  scroll-margin-top: var(--spacing-13);
+}
+
 .c-markdown-spoiler summary {
   cursor: pointer;
 }
