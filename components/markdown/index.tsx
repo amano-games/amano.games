@@ -93,6 +93,42 @@ function renderCode({
   );
 }
 
+function getIsExternal(href?: string) {
+  if (!href || !/^https?:\/\//i.test(href)) {
+    return false;
+  }
+  try {
+    const { hostname } = new URL(href);
+    return hostname !== 'amano.games' && !hostname.endsWith('.amano.games');
+  } catch {
+    return false;
+  }
+}
+
+function renderLinkExternalBlank({
+  node: _node,
+  href,
+  children,
+  ...props
+}: {
+  node?: unknown;
+  href?: string;
+  children?: ReactNode;
+}) {
+  if (getIsExternal(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  );
+}
+
 type Props = {
   children?: string | null;
   className?: string;
@@ -109,6 +145,7 @@ function Markdown({ children = null, className }: Props) {
           p: renderParagraph,
           code: renderCode,
           del: renderSpoiler,
+          a: renderLinkExternalBlank,
         }}
       >
         {children}
