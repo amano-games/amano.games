@@ -33,6 +33,7 @@
 }
 
 .p-devlog-archive-list-item > a {
+  flex: 0 1 auto;
   display: flex;
   flex-flow: row;
   align-items: baseline;
@@ -48,6 +49,7 @@
 }
 
 .p-devlog-archive-post-tags {
+  flex: 1 1 0;
   color: var(--gray);
   max-width: 640px;
   display: flex;
