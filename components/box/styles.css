@@ -1,11 +1,13 @@
-.c-box {
+:where(.c-box) {
   --border-color: var(--black);
+}
 
+:where(.c-box-inverted) {
+  --border-color: var(--white);
+}
+
+.c-box {
   padding: var(--spacing-02);
   border-radius: var(--spacing-03);
   border: 2px dashed var(--border-color);
-}
-
-.c-box-inverted {
-  --border-color: var(--white);
 }
