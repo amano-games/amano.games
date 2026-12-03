@@ -35,7 +35,7 @@
 .p-devlog-archive-list-item > a {
   display: flex;
   flex-flow: row;
-  align-items: center;
+  align-items: baseline;
   gap: var(--spacing-01);
 }
 
