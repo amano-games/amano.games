@@ -1,5 +1,6 @@
 .c-route {
-  display: block;
+  position: relative;
+  display: flex;
   height: 100%;
   flex-flow: column;
   align-items: center;
@@ -12,6 +13,7 @@
   text-align: center;
   padding-right: var(--spacing-02);
   padding-left: var(--spacing-02);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .c-route::marker {
@@ -19,7 +21,10 @@
 }
 
 .c-route::before {
-  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
   content: '';
   height: var(--spacing-01);
   width: 100%;
@@ -41,6 +46,12 @@
 .c-route[data-in-view='true']::before {
   height: var(--spacing-02);
   transform: scaleY(1);
+}
+
+.c-route:hover > span,
+.c-route[data-active='true'] > span,
+.c-route[data-in-view='true'] > span {
+  transform: translateY(var(--spacing-01));
 }
 
 @media screen and (max-width: 450px) {

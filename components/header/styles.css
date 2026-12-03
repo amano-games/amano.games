@@ -65,6 +65,10 @@
     padding-left: 0;
     padding-right: 0;
   }
+
+  .c-header a {
+    font-size: clamp(0.8rem, 3.6vw, 1.2em);
+  }
 }
 
 @media screen and (max-width: 350px) {

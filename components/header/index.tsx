@@ -40,7 +40,7 @@ function Header() {
                 </li>
               );
             })}
-            <li className="c-header-route-wrapper" data-hide="mobile">
+            <li className="c-header-route-wrapper">
               <Route href="/devlog" navigation={Navigation.Document}>
                 Devlog
               </Route>
