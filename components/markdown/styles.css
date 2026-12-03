@@ -3,10 +3,6 @@
   padding: var(--spacing-01) var(--spacing-02);
 }
 
-.c-markdown .c-markdown-heading > a {
-  color: inherit;
-}
-
 .c-markdown-heading {
   scroll-margin-top: var(--spacing-13);
 }
