@@ -3,11 +3,12 @@ s3_path: devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler
 title: 'Making a pinball game for Playdate: Part 14, the instrumentation profiler'
 tags:
   - pinball
-  - devils-on-the-moon-pinball
+  - dotmp
   - playdate
-  - programming
+  - code
   - profiler
   - performance
+  - c
 excerpt: There was no other option but to write our own profiler.
 publish: true
 date: 2026-12-02

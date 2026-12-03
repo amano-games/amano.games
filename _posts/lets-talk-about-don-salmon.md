@@ -6,7 +6,8 @@ tags:
   - pullfrog
   - godot
   - don-salmon
-date: 2023/06/31
+  - performance
+date: 2023-06-31
 publish: true
 authors:
   - name: Mario

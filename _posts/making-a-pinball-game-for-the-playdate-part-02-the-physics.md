@@ -5,10 +5,12 @@ tags:
   - pinball
   - physics
   - c
-  - devils-on-the-moon
+  - dotmp
+  - collisions
+  - code
 excerpt: "Let's talk about physics."
 publish: true
-date: 2024/12/02
+date: 2024-12-02
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-02-the-physics/pikuma-03.gif
 authors:

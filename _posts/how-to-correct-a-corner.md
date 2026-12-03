@@ -4,11 +4,12 @@ excerpt: 'There are many techniques that you can apply so that a platformer game
 tags:
   - PICO-8
   - collisions
-  - gamedesign
-  - gamedev
+  - design
+  - code
   - playdate
   - pullfrog
-date: 2021/07/05
+  - physics
+date: 2021-07-05
 publish: true
 authors:
   - name: Mario

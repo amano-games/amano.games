@@ -3,14 +3,14 @@ s3_path: devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-p
 title: 'Making a pinball game for Playdate: Part 15, the interactive profiler'
 tags:
   - pinball
-  - devils-on-the-moon-pinball
+  - dotmp
   - playdate
-  - programming
+  - code
   - profiler
   - performance
 excerpt: We build a profiler tailored to the playdate.
 publish: false
-date: 2026/09/22
+date: 2026-09-22
 cover:
   url: https://media.amano.games/spall.png
 authors:

@@ -4,11 +4,12 @@ tags:
   - playdate
   - pinball
   - c
-  - devils-on-the-moon
+  - dotmp
   - tiled
+  - code
 excerpt: 'How did we choose our first level editor for the game?'
 publish: true
-date: 2024/12/03
+date: 2024-12-03
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-03-the-first-level-editor/debug.gif'
 authors:

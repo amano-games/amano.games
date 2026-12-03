@@ -5,7 +5,8 @@ tags:
   - pullfrog
   - playdate
   - design
-date: 2023/08/14
+  - PICO-8
+date: 2023-08-14
 publish: true
 authors:
   - name: Mario

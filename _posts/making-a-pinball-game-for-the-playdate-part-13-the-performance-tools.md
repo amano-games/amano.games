@@ -3,12 +3,12 @@ s3_path: devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-t
 title: 'Making a pinball game for Playdate: Part 13, the performance tools'
 tags:
   - pinball
-  - devils-on-the-moon-pinball
+  - dotmp
   - playdate
-  - programming
+  - code
   - profiler
   - performance
-  - sampler
+  - c
 excerpt: What tools do you have when you try to optimize a game for the Playdate?
 publish: true
 date: 2026-12-01

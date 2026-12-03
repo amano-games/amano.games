@@ -4,10 +4,11 @@ tags:
   - playdate
   - pinball
   - c
-  - devils-on-the-moon
+  - dotmp
+  - code
 excerpt: 'Searching for a debugger on Linux'
 publish: true
-date: 2024/12/10
+date: 2024-12-10
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-07-the-debugger/gdb.png'
 authors:

@@ -6,7 +6,7 @@ tags:
   - animation
   - art
   - pullfrog
-date: 2021/06/26
+date: 2021-06-26
 publish: true
 authors:
   - name: Jp

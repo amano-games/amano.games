@@ -5,7 +5,8 @@ tags:
   - design
   - playdate
   - pullfrog
-date: 2021/12/11
+  - tiled
+date: 2021-12-11
 publish: true
 authors:
   - name: Mario
