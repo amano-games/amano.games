@@ -1,20 +1,19 @@
-import type { ReactNode } from 'react';
 import classNames from 'classnames';
 
-import { bsky, email, itch, mastodon } from 'lib/site';
+import IconLinks from 'components/icon-links';
+import type { IconLink } from 'components/icon-links';
+
+import { bsky, email, instagram, itch, mastodon } from 'lib/site';
 import { parseMastodonHandle } from 'lib/mastodon';
 
 import Itch from 'svg/itch.svg';
 import Mail from 'svg/mail.svg';
 import Fediverse from 'svg/fediverse.svg';
 import Bsky from 'svg/bsky.svg';
+import Instagram from 'svg/insta.svg';
 import './styles.css';
 
-type SocialItem = {
-  label: string;
-  href: string;
-  icon: ReactNode;
-};
+type SocialItem = IconLink;
 
 type Props = {
   className?: string;
@@ -39,6 +38,11 @@ function Social({ className, size = 'm', filter = () => true }: Props) {
       icon: <Bsky />,
     },
     {
+      label: 'instagram',
+      href: `https://www.instagram.com/${instagram}`,
+      icon: <Instagram />,
+    },
+    {
       label: 'itch.io',
       href: itch,
       icon: <Itch />,
@@ -50,22 +54,7 @@ function Social({ className, size = 'm', filter = () => true }: Props) {
     },
   ];
   return (
-    <ul className={customClassName}>
-      {social?.filter(filter).map((item) => {
-        return (
-          <li key={item.label}>
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              href={item.href}
-              aria-label={item.label}
-            >
-              {item.icon}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+    <IconLinks className={customClassName} links={social.filter(filter)} />
   );
 }
 

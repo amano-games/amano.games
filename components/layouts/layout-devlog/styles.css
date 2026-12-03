@@ -1,4 +1,7 @@
 .c-layout-devlog-header {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   background: var(--yellow);
   padding-top: var(--spacing-04);
   padding-bottom: var(--spacing-04);
@@ -46,10 +49,6 @@
   display: flex;
   flex-flow: column;
   gap: var(--spacing-06);
-}
-
-.c-layout-devlog-posts a:not(.c-pill-button):hover {
-  color: var(--yellow);
 }
 
 @media screen and (max-width: 900px) {

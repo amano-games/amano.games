@@ -1,4 +1,7 @@
 .c-footer {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   width: 100%;
   overflow: hidden;
   background: var(--yellow);
@@ -31,12 +34,11 @@
 .c-footer-info {
   display: flex;
   flex-flow: column;
-  gap: var(--spacing-01);
   align-items: flex-end;
   justify-content: center;
   text-align: right;
   font-size: 1.5em;
-  line-height: 1em;
+  line-height: normal;
 }
 
 .c-footer-newsletter-wrapper {
@@ -48,6 +50,10 @@
 
 .c-footer-newsletter-form {
   max-width: 22rem;
+}
+
+.c-footer-social {
+  margin-top: var(--spacing-h);
 }
 
 @media screen and (max-width: 900px) {

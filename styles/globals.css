@@ -2,6 +2,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
 
+:root {
+  --fg: var(--black);
+  --bg: var(--yellow);
+}
+
 html,
 body {
   padding: 0;
@@ -45,7 +50,21 @@ h3 {
 
 a {
   color: currentcolor;
-  transition: 0.2s ease all;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: currentcolor;
+}
+
+a[target='_blank'],
+a[href^='http']:not([href*='//amano.games'], [href*='.amano.games']) {
+  text-decoration-style: dotted;
+}
+
+a:not(:has(img, svg)):hover {
+  color: var(--bg);
+  background-color: var(--fg);
+  text-decoration-color: var(--fg);
+  transition: none;
 }
 
 figcaption {
@@ -151,8 +170,11 @@ time {
 }
 
 .-inverted {
-  background: var(--black);
-  color: var(--white);
+  --fg: var(--white);
+  --bg: var(--black);
+
+  background: var(--bg);
+  color: var(--fg);
 }
 
 .-inverted *::selection {

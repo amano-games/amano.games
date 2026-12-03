@@ -58,20 +58,10 @@
 }
 
 .c-manita-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-flow: row;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-01);
-  width: 100%;
-}
+  --icon-links-size: var(--icon-size);
+  --icon-links-gap: var(--spacing-01);
 
-.c-manita-links svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
+  width: 100%;
 }
 
 @media screen and (max-width: 900px) {

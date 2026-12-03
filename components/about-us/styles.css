@@ -1,4 +1,7 @@
 .c-about-us {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   width: 100%;
   padding-top: var(--spacing-10);
   padding-bottom: var(--spacing-10);

@@ -14,10 +14,6 @@
   margin-bottom: var(--spacing-02);
 }
 
-.c-post-content a:hover {
-  color: var(--yellow);
-}
-
 .c-post-footer {
   color: var(--gray);
   font-size: var(--size-500);
@@ -49,10 +45,6 @@
 .c-post-tags a {
   color: inherit;
   text-decoration: none;
-}
-
-.c-post-tags a:hover {
-  color: var(--yellow);
 }
 
 @media screen and (max-width: 900px) {

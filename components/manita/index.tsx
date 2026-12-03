@@ -2,6 +2,8 @@ import classNames from 'classnames';
 
 import Avatar from 'components/avatar';
 import Markdown from 'components/markdown';
+import IconLinks from 'components/icon-links';
+import type { IconLink } from 'components/icon-links';
 import type { Manita as ManitaData } from 'types/manita';
 
 import Itch from 'svg/itch.svg';
@@ -33,15 +35,15 @@ function Manita({
     'c-manita-flipped': flipped,
   });
 
-  const links = [
+  const links: IconLink[] = [
     {
       label: 'web',
-      url: web,
+      href: web,
       icon: <Web />,
     },
     {
       label: 'itchio',
-      url: itchio,
+      href: itchio,
       icon: <Itch />,
     },
   ];
@@ -49,7 +51,7 @@ function Manita({
   if (instagram) {
     links.unshift({
       label: 'Instagram',
-      url: `https://instagram.com/${instagram}`,
+      href: `https://instagram.com/${instagram}`,
       icon: <Instagram />,
     });
   }
@@ -57,7 +59,7 @@ function Manita({
   if (twitter) {
     links.unshift({
       label: `@${twitter}`,
-      url: `https://twitter.com/${twitter}`,
+      href: `https://twitter.com/${twitter}`,
       icon: <Twitter />,
     });
   }
@@ -65,7 +67,7 @@ function Manita({
   if (mastodon) {
     links.unshift({
       label: 'Fediverse',
-      url: mastodon,
+      href: mastodon,
       icon: <Fediverse />,
     });
   }
@@ -84,22 +86,7 @@ function Manita({
           <h3>{subtitle}</h3>
         </header>
         <Markdown className="c-manita-description">{description}</Markdown>
-        <ul className="c-manita-links">
-          {links.map((link) => {
-            return (
-              <li key={link.url}>
-                <a
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  href={link.url}
-                  aria-label={link.label}
-                >
-                  {link.icon ? link.icon : link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <IconLinks className="c-manita-links" links={links} />
       </div>
     </article>
   );

@@ -4,6 +4,7 @@ export const bsky = 'amanogames.bsky.social';
 export const mastodon = '@amano@mastodon.gamedev.place';
 export const itch = 'https://amanogames.itch.io/';
 export const youtube = 'Amano_games';
+export const instagram = 'amanogames';
 
 export const url = `https://amano.games`;
 export const color = `#ffbc2f`;

@@ -84,10 +84,6 @@
   text-decoration: none;
 }
 
-.c-post-preview-tags a:hover {
-  color: var(--yellow);
-}
-
 @supports (aspect-ratio: 1) {
   .c-post-preview-image {
     --aspect-ratio: 16/9;

@@ -1,0 +1,28 @@
+.c-icon-links {
+  list-style: none;
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--icon-links-gap, var(--spacing-02));
+  padding: 0;
+  margin: 0;
+}
+
+.c-icon-links a,
+.c-icon-links svg {
+  display: block;
+}
+
+.c-icon-links svg {
+  width: var(--icon-links-size, 32px);
+  height: var(--icon-links-size, 32px);
+}
+
+.c-icon-links a {
+  transition: color 0.2s ease;
+}
+
+:where(.c-icon-links) a:hover {
+  color: var(--white);
+}

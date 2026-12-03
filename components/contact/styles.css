@@ -34,6 +34,12 @@
   color: var(--yellow);
 }
 
+.c-contact .c-contact-email:hover {
+  color: var(--black);
+  background-color: var(--yellow);
+  text-decoration-color: var(--yellow);
+}
+
 @media screen and (max-width: 600px) {
   .c-contact {
     font-size: 1.8em;
