@@ -27,13 +27,13 @@
   width: 100%;
   display: flex;
   flex-flow: row;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-01);
 }
 
 .p-devlog-archive-list-item > a {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   display: flex;
   flex-flow: row;
   align-items: baseline;
@@ -49,7 +49,7 @@
 }
 
 .p-devlog-archive-post-tags {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   color: var(--gray);
   max-width: 640px;
   display: flex;
