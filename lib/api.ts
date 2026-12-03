@@ -21,6 +21,18 @@ export function postsAllSlugsGet() {
   return fs.readdirSync(postsDirectory);
 }
 
+// Normalize post dates to YYYY/MM/DD.
+// Obsidian's date picker writes YYYY-MM-DD
+function postDateNormalize(value: unknown): string {
+  if (value instanceof Date) {
+    const y = value.getUTCFullYear();
+    const m = String(value.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(value.getUTCDate()).padStart(2, '0');
+    return `${y}/${m}/${d}`;
+  }
+  return String(value).replace(/-/g, '/');
+}
+
 export function postBySlugGet<T extends PostField>(
   slug: string,
   fields: T[] = [] as T[]
@@ -39,6 +51,11 @@ export function postBySlugGet<T extends PostField>(
     }
     if (field === 'content') {
       items.content = content;
+    }
+
+    if (field === 'date' && data.date) {
+      items.date = postDateNormalize(data.date) as Post['date'];
+      return;
     }
 
     if (data[field]) {
