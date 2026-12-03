@@ -1,4 +1,7 @@
 .p-game-details {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   height: 100vh;
   display: flex;
   flex-flow: column;

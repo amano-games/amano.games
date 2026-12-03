@@ -47,10 +47,6 @@
   gap: var(--spacing-01);
 }
 
-.p-devlog-archive-list-item > a:hover {
-  color: var(--yellow);
-}
-
 .p-devlog-archive-list-item time {
   font-family: var(--font-mono);
 }
@@ -71,7 +67,6 @@
   text-decoration: none;
 }
 
-.p-devlog-archive-post-tags > a:hover,
 .p-devlog-archive-post-tags > a[aria-current='page'] {
   color: var(--yellow);
 }

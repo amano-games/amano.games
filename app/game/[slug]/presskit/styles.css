@@ -10,6 +10,9 @@
 }
 
 .p-presskit-header {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   background: var(--yellow);
   padding-top: var(--spacing-04);
   padding-bottom: var(--spacing-04);

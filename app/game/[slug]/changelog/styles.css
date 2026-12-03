@@ -1,4 +1,7 @@
 .p-game-changelog {
+  --fg: var(--white);
+  --bg: var(--black);
+
   display: flex;
   flex-flow: column;
   align-items: center;
@@ -7,6 +10,9 @@
 }
 
 .p-game-changelog-header {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   width: 100%;
   display: flex;
   flex-flow: column;

@@ -37,6 +37,9 @@
 }
 
 .p-newsletter-form {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   width: 100%;
   color: var(--black);
   background-color: var(--yellow);
@@ -90,4 +93,8 @@
 .p-newsletter-form button:hover {
   color: var(--black);
   background-color: var(--white);
+}
+
+.p-newsletter-form .h-captcha {
+  justify-content: flex-end;
 }

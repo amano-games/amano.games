@@ -8,6 +8,9 @@
 }
 
 .p-home-hero-wrapper {
+  --fg: var(--black);
+  --bg: var(--yellow);
+
   min-height: 100vh;
   display: flex;
   flex-flow: column;
