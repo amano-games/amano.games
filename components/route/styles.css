@@ -36,10 +36,6 @@
   color: var(--black);
 }
 
-.c-route:hover a {
-  color: var(--black);
-}
-
 .c-route:hover::before,
 .c-route[data-active='true']::before,
 .c-route[data-in-view='true']::before {

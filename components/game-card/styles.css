@@ -144,7 +144,6 @@ svg.c-game-card-catalog-badge {
 
 .c-game-card-actions-links .c-game-card-presskit:hover {
   background: var(--yellow);
-  color: var(--black);
 }
 
 .c-game-card-call-to-action::after {

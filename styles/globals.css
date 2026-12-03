@@ -64,7 +64,6 @@ a:not(:has(img, svg)):hover {
   color: var(--bg);
   background-color: var(--fg);
   text-decoration-color: var(--fg);
-  transition: none;
 }
 
 figcaption {
@@ -224,6 +223,7 @@ time {
 }
 
 .c-pill-button:hover {
+  color: var(--black);
   background-color: var(--white);
 }
 

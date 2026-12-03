@@ -63,12 +63,16 @@
 }
 
 .p-devlog-archive-post-tags > a {
-  color: inherit;
   text-decoration: none;
 }
 
 .p-devlog-archive-post-tags > a[aria-current='page'] {
   color: var(--yellow);
+}
+
+.p-devlog-archive-post-tags > a[aria-current='page']:hover {
+  color: var(--black);
+  background-color: var(--yellow);
 }
 
 .p-devlog-archive-header-info,

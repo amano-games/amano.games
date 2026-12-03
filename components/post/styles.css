@@ -6,8 +6,6 @@
   color: var(--yellow);
   max-width: 30ch;
   max-width: 570px;
-  text-decoration-color: var(--yellow);
-  text-decoration-thickness: 2px;
 }
 
 .c-post-content {
@@ -43,7 +41,6 @@
 }
 
 .c-post-tags a {
-  color: inherit;
   text-decoration: none;
 }
 

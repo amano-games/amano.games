@@ -80,7 +80,6 @@
 .c-post-preview-tags a {
   white-space: nowrap;
   margin-right: var(--spacing-01);
-  color: inherit;
   text-decoration: none;
 }
 

@@ -26,10 +26,6 @@
   color: var(--yellow);
 }
 
-.c-contact a {
-  color: var(--white);
-}
-
 .c-contact a:hover {
   color: var(--yellow);
 }
