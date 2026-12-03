@@ -101,4 +101,4 @@ Another issue that I was having was with how Spall works, you pass a memory buff
 
 So there was nothing left to do but write our own profiler.
 
-But this post is a little bit long already, so once again, [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) and see you on the next adventure.
+But this post is a little bit long already, so once again, [wish list the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) and see you on the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-instrumentation-profiler).
