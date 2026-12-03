@@ -55,7 +55,7 @@ Section 2 of the course is **basic profiling** where Casey goes step by step wri
 
 The basics of writing an instrumentation profiler is really easy, you take a time sample `t0` at the start of whatever you want to mesure and then another time sample at the end `t1` then you subtract them and get the time it took to run that code. This is enough if you have a single block of code you want to mesure. But really quickly this kind of code get's annoying to manage when you want to sample more things.
 
-![slow_function-01.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler/slow_function-01.excalidraw.svg)
+![slow_function.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler/slow_function.excalidraw.svg)
 
 ```c
 void function slow_function(){
