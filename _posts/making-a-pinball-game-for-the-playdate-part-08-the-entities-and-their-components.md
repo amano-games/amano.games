@@ -28,7 +28,7 @@ I know I said the next post was going to be about the physics debugger, but I'm 
 
 We are moving from an entity type/archetype to component-based behaviors.
 
-## Before
+### Before
 
 I had this structure for the game objects/entities of the game:
 
@@ -114,7 +114,7 @@ At some point, I realized we could just get rid of the `entity_type` variable al
 
 But then we stopped working on the game for 6 months to work on **Catchadiablos** (You can [Pre-order it now!](https://play.date/games/seasons/two/)). When we came back, we had both forgotten 60% of the game’s systems and functionalities. So it seemed like a good time to refactor this architectural design, and re-visit all the game functionality.
 
-# Now
+## Now
 
 It worked! It forced us to go through each entity, check what it was supposed to do, and ensure that after the refactor, it still behaved as intended.
 

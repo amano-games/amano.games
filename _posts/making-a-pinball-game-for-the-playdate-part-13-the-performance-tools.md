@@ -42,7 +42,7 @@ It's something that can happen to you even if you have experience doing games el
 
 Hardware nowadays is so fast that you can almost always do the naive thing with your small indie 2D game. Well, the Playdate's CPU, even though it's not slow, isn't infinitely fast. And I think it's one of the most common issues that happen when you start developing games for it.
 
-# The sampler
+## The sampler
 
 There are a couple of tools you can use. I talked a little about them in my [previous post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-06-the-profiler) about profiling.
 
@@ -74,7 +74,7 @@ The problem is, we know the game runs faster, we have a simple FPS counter and y
 
 ![device-info.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/device-info.png)
 
-# The profiler, again
+## The profiler, again
 
 To measure this one tool you can use is a profiler. The problem is that there is no built-in profiler for the Playdate. And the existing solutions tend to be too big for it.
 

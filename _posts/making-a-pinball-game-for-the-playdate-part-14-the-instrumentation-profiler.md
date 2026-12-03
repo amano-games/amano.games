@@ -30,7 +30,7 @@ If you enjoy this article consider [wishlisting our game on Steam!](https://stor
 
 ---
 
-# Computer, Enhance!
+## Computer, Enhance!
 
 When we where getting ready for the release of the game and wanted to improve the frame rate the goal was to get to consistent 50fps, we where around ~45fps.
 
@@ -52,7 +52,7 @@ The other 4 _multipliers_ are a little bit harder to explain and some of them do
 
 Section 2 of the course is **basic profiling** where Casey goes step by step writing a instrumentation profiler from scratch.
 
-# Writing a profiler
+## Writing a profiler
 
 The basics of writing an instrumentation profiler is really easy, you take a time sample `t0` at the start of whatever you want to mesure and then another time sample at the end `t1` then you subtract them and get the time it took to run that code. This is enough if you have a single block of code you want to mesure. But really quickly this kind of code get's annoying to manage when you want to sample more things.
 

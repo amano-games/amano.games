@@ -44,7 +44,7 @@ Lua totalbytes=0 GCdebt=0 GCestimate=0 stacksize=0
 
 The first time I looked at this, I just closed the file and started putting logs everywhere. But this time I knew that wasn't going to work. So, understanding the crash report it is.
 
-# The Symbolizer
+## The Symbolizer
 
 The first step to understand the crash is to run the `firmware_symbolizer.py` script provided by the SDK. This tool tries to tell you where the crash happened.
 
@@ -106,11 +106,11 @@ Still, not really helpful. Another tool I have used is the [playdate-symbolize](
 
 I have found that the really nasty bugs tend to crash on a random function that is not in a helpful region of memory. This can be because the function is a Playdate function and we don't have the map for that, or the address is completely wrong because the stack got corrupted. There are some people at the Playdate Discord that can tell what kind of function made the crash just by looking at the address (shout out to [Scratchminer](https://github.com/scratchminer)), but every time I see the `?? ??:0` I know I'm in trouble.
 
-# Memory suspects
+## Memory suspects
 
 One thing that may help right out of the bat is the heap allocated field; this might be relevant, especially for LUA-based projects, as if it's a high number, it probably means you have a memory leak and the device ran out of memory.
 
-## Out of memory
+### Out of memory
 
 Well, here we have `15232096` that number represents the amount of memory your game has allocated in bytes. If we convert it to megabytes, we have `15.2MB`. Well, the Playdate has `16MB` of RAM, so that would be a pretty close call. In our case, though, what I'm doing is reserving as much memory as possible at the beginning of the game (`15.2MB`) and then using that memory through my own custom memory allocator. [A simple](https://nullprogram.com/blog/2023/09/27/) [memory](https://www.rfleury.com/p/enter-the-arena-talk) [arena](https://www.gingerbill.org/article/2019/02/08/memory-allocation-strategies-002/). So I knew this was the cause of the crash here. If you are having memory leaks, though, a really useful tool is the device info window in the Playdate SDK.
 
@@ -118,7 +118,7 @@ Well, here we have `15232096` that number represents the amount of memory your g
 
 As you can see here, the memory stays the same the whole time. Once you are using your own memory allocator, you can do a lot of cool stuff, like setting a custom limit and letting you know on a simulator build if you are getting past it. You can also use the `malloc pool` feature on the simulator and limit the `16MB` memory your game has available.
 
-## Memory initialization
+### Memory initialization
 
 So it wasn't a memory leak. Another thing that may cause something to crash on a device and not in the simulator is that if you are using a low-level language like C, the memory can have trash values when you get it, causing a bunch of issues if you are not careful initializing things.
 
@@ -164,7 +164,7 @@ This way you would lose performance on your debug build, but that's preferable t
 
 So I was sure it wasn't a memory uninitialized problem this time around.
 
-## Crash registers
+### Crash registers
 
 Back to trying to understand the `crashlog.txt`
 
@@ -201,7 +201,7 @@ Now, thanks to this image, we know that the second bit means there was a `UNDEFI
 
 From the article, this means that an undefined instruction was executed; this can happen if the stack got corrupted.
 
-# Reproduce
+## Reproduce
 
 At this point I will be honest with you: I wasn't thinking completely straight and became paranoid. The fact that the game would only crash after some random time and then lock the screen made no sense to me.
 
@@ -279,7 +279,7 @@ Well, one thing that this particular interaction does is to trigger the gate ope
 
 At this point I made the mistake of stopping checking the `crashlog.txt` and assuming I knew what was happening; again, I was paranoid. So my theory was that I probably did something bad and used a bad pointer somewhere that was pointing to a random memory address and slowly corrupting the stack.
 
-# Sanitize
+## Sanitize
 
 If you are programming in C, there are a couple of tools that can help you catch a footgun at compile and runtime.
 
@@ -317,7 +317,7 @@ Another common sanitizer is the `-fsanitize=undefined` I didn't have it enabled 
 
 So I enabled the sanitizer and slowly read about the undefined behaviors I was doing fixed all of them. Ran my script to build the game, and… It was still crashing.
 
-# Out of options
+## Out of options
 
 I will save you the next couple of days, but I did refactor everywhere I suspected something could have gone wrong. Five days later I was still getting the crash. At this point I had stopped paying attention to the crash message, as I had marked it as useless long ago. But JP told me after another test, “Still getting the same message, **Stack Overflow,** on the game task.” I froze. How could I miss this?
 
@@ -340,6 +340,6 @@ After implementing this new system, the issue was completely fixed!.
 
 Well, I hope this story will help someone.
 
-# Extra notes
+## Extra notes
 
 One common crash that I didn't cover here is the 10-second watchdog crash. This is a common thing to happen, and it's triggered if one of your frames took more than 10 seconds to give back control to the OS. The most common way it happens is while booting the game and loading all the assets, as this gets progressively slower the more full the Playdate hard drive is. So a good rule of thumb is that if your game is taking more than 5 seconds to load, you should start implementing some kind of loading screen. [Squid God has an excellent video on the subject](https://www.youtube.com/watch?v=iGgFoeBv-L8).

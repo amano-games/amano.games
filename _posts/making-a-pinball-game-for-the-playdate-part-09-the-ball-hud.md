@@ -41,7 +41,7 @@ The problem is, how do you set the right expectation? And if it's ambiguous, sho
 
 When we started building the HUD for _Devils on the Moon pinball_, we talked about this. We knew we wanted to give the players 3 balls to play with. How do we show that in the UI?
 
-# Option A
+## Option A
 
 We show the three balls filled in the UI, and then when you lose one, we remove it? But wouldn't that give you the expectation that you had 3 more balls apart from the one that you had at the beginning?
 
@@ -49,7 +49,7 @@ Later on, when the ambiguity is resolved and you lose the last game, the game en
 
 ![Option A](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-09-the-balls-hud/option-a.png)
 
-# Option B
+## Option B
 
 We show only two balls, as that's the chance you have left? But then we never show the UI with three balls; the UI has the space to show you three balls filled, but we never do! It felt wrong somehow.
 

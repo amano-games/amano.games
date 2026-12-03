@@ -31,7 +31,7 @@ The main way we handle logic in our game is using a system of events and actions
 - 78 types of actions.
 - 575 registered entity actions using the [Tiled](https://www.mapeditor.org/) editor.
 
-# How it works
+## How it works
 
 Whenever something happens to an entity we call the function `event_sys_notity`, for example if we want to play an animation:
 
@@ -65,15 +65,15 @@ For example, if an entity needs to do it's action later in the game, it starts a
 
 This allows us to keep the signature of the function small and if we need to add more data that the event system needs we don't need to update each call to the `event_sys_notify`, but just were we start passing around the context object.
 
-## Notify
+### Notify
 
 The `event_sys_notify` functions is called with the `entity_handle` that triggered the event, you could say that each entity is an [observer](https://gameprogrammingpatterns.com/observer.html) of it's own events.
 
-## Queue the event
+### Queue the event
 
 We also save the event in an [event queue](https://gameprogrammingpatterns.com/event-queue.html) that it's used at the end of the frame to handle events at a game level instead of a entity level. For example if the multiplier changed, we update the GUI, or spawn a special VFX.
 
-## Run components actions
+### Run components actions
 
 After that, we check the components that the entity that triggered the event has, and depending on that we do some pre-defined actions.
 
@@ -87,7 +87,7 @@ This is how the slingshots and bumpers work!
 
 ![bumpers](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-10-the-events-and-actions/bumpers.gif)
 
-## Validate on event actions
+### Validate on event actions
 
 Each entity can have a list of event actions.
 
@@ -152,7 +152,7 @@ The action type I guess it's self-explanatory.
 
 The debug checkbox has been super useful, when on it logs the event and entity that caused the action, and the action data. I want to change this field to a generic flags field so that I can add another boolean `disable` to comment out actions quickly from the editor.
 
-## Custom handler
+### Custom handler
 
 Finally any entity can have a custom `on_event` function pointer that it's not null it gets called and passed all the information. We use this for entities with custom logic that would be to hard to do in the editor.
 
@@ -160,7 +160,7 @@ Finally any entity can have a custom `on_event` function pointer that it's not n
 void (*on_event)(struct event_ctx event_ctx, struct entity_handle entity_handle, enum pinball_event_type type, struct pinball_props args);
 ```
 
-# Lessons learned
+## Lessons learned
 
 I really like this system, I'm surprised how much we have managed to do with it! For example the pinball game in [Catchadiablos](https://play.date/games/catchadiablos/) has no custom logic and works with only events and actions. I do think sometimes we have abused it and it can get really hard to debug issues when there are a lot of chaining events.
 
