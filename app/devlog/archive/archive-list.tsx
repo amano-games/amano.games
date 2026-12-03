@@ -111,10 +111,7 @@ export default function ArchiveList({
                         <span>{item.title}</span>
                       </Link>
                       {tags.length > 0 ? (
-                        <div
-                          className="p-devlog-archive-post-tags"
-                          data-hide="mobile"
-                        >
+                        <div className="p-devlog-archive-post-tags">
                           {tags.map((tag) => {
                             return (
                               <Link

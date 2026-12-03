@@ -88,10 +88,11 @@
   text-align: center;
 }
 
-@media screen and (max-width: 500px) {
+@media screen and (max-width: 900px) {
   .p-devlog-archive-list {
     gap: var(--spacing-02);
   }
+
   .p-devlog-archive-list-item {
     flex-flow: column;
     align-items: flex-start;
@@ -100,5 +101,9 @@
   .p-devlog-archive-list-item > a {
     flex-flow: column;
     align-items: flex-start;
+  }
+
+  .p-devlog-archive-post-tags {
+    justify-content: flex-start;
   }
 }
