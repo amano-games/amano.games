@@ -9,7 +9,7 @@ tags:
   - profiler
   - performance
 excerpt: We build a profiler tailored to the Playdate and our game.
-publish: false
+publish: true
 date: 2026-12-03
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/prof-with-graph.gif
@@ -37,7 +37,7 @@ You could improve this by recording the **max** and **min** time it takes the fu
 
 This has the problem that it hides when there is a frame drop in your game. When you are measuring something that doesn't change a lot from run to run of a program this information might be enough. But a game state is complex, changes quickly and if a single frame is slow it's important to know why.
 
-# Overlays
+## Overlays
 
 Coming from [PICO-8](https://www.lexaloffle.com/pico-8.php), I remembered its performance overlay.
 
@@ -47,11 +47,11 @@ As you can see, it's useful for spotting frame drops. It doesn't show much, but 
 
 ![mangohud.gif](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/mangohud.gif)
 
-Another popular tool is [MangoHud](https://github.com/flightlessmango/MangoHud) which helps you figure out how your hardware is behaving with an app.
+Another popular tool is [MangoHud](https://github.com/flightlessmango/MangoHud) which helps you figure out how your hardware is behaving with an app. By the way that is the excellent game [868-Back](https://868back.com/)
 
 So both of these overlays give you an idea of when something slow happens in a game you are running, but they don't help you know which part of the game is slowing everything down.
 
-# Filtering and smoothing
+## Filtering and smoothing
 
 The first thing that occurred to me was to just draw the profiler zones on the screen.
 
@@ -63,7 +63,7 @@ As I said in my [previous](https://amano.games/devlog/making-a-pinball-game-for-
 
 Sean's implementation was based on a series of articles from [Jonathan Blow](http://number-none.com/blow/index.html) in which he describes how an interactive profiler could work and its common pitfalls. For example, in the [Game Developer Magazine for December 2002](https://archive.gamehistory.org/item/639ed313-0f3e-4cb0-be67-e12e38631d8c) he describes this specific problem quite well:
 
-> We draw the profiling data with one zone per line, sorting by CPU usage so that the most expensive zones are at the top. But since timings in a game fluctuate a lot, if we do this naively, lines of output will move around haphazardly and the display will be hard to read.
+> _We draw the profiling data with one zone per line, sorting by CPU usage so that the most expensive zones are at the top. But since timings in a game fluctuate a lot, if we do this naively, lines of output will move around haphazardly and the display will be hard to read._
 
 So instead of sorting and displaying the raw timing from this frame, you can sort and display a smoothed value.
 
@@ -84,7 +84,7 @@ There are a couple of things happening here. First we grab the sample of how lon
 
 ![prof-with-smooth.gif](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/prof-with-smooth.gif)
 
-# IProf features
+## IProf features
 
 While reading the documentation and code of IProf there were a lot of features I was having a hard time visualizing, and the only graphic I had was a blurry screenshot from a 20-year-old magazine. So one evening I decided to try and build IProf and see how it looked.
 
@@ -92,7 +92,7 @@ I used [Sokol](https://github.com/floooh/sokol) and [SokolGL](https://github.com
 
 ![iprof-sokol.gif](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/iprof-sokol.gif)
 
-One thing IProf had that mine didn't was… well, colors. IProf uses a heat-like effect on zones whose timings fluctuate, so you can quickly tell which ones are jumping around.
+One thing IProf had that mine didn't was... well, colors. IProf uses a heat-like effect on zones whose timings fluctuate, so you can quickly tell which ones are jumping around.
 
 I could add a similar effect with dithering patterns, but I'd rather keep the profiler as cheap as possible, which means a single rectangle draw for all the row backgrounds.
 
