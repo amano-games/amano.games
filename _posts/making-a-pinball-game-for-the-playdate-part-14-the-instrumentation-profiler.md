@@ -205,4 +205,4 @@ On one of the last videos about making a profiler Casey mentions that this is no
 
 ![iprof-original.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler/iprof-original.png)
 
-But this post is a little bit long already, so once again, [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) and see you on the next adventure.
+But this post is a little bit long already, so once again, [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) and see you on the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler).
