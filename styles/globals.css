@@ -158,6 +158,38 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+table {
+  border-spacing: 0;
+  width: 100%;
+  --border-color: var(--white);
+  border-radius: var(--spacing-03);
+  overflow: hidden;
+}
+
+thead th {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+td,
+th {
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: top;
+  margin: 0;
+  padding: var(--spacing-01) var(--spacing-02);
+  position: relative;
+}
+
+tbody tr:not(:last-child) td {
+  border-bottom: 2px dashed var(--border-color);
+}
+
+tr:nth-child(2n + 1) td {
+  /* background-color: var(--white); */
+  /* color: var(--black); */
+}
+
 .wrapper {
   width: 100%;
   width: clamp(16rem, 100%, 85rem);
