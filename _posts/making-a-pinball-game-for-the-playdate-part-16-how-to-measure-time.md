@@ -11,7 +11,7 @@ excerpt: How can you measure time on the Playdate with accuracy and precision.
 publish: false
 date: 2026-12-07
 cover:
-  url: https://media.amano.games/devlog/
+  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png
 authors:
   - name: Mario
     url: https://merveilles.town/@mario_afk
@@ -31,6 +31,8 @@ If you enjoy this article consider [wishlisting our game on Steam!](https://sto
 My original plan was to write every day until December 26. From previous years I knew that probably wouldn't happen, but I wasn't expecting to fail so soon!
 
 On Friday I started writing a list of the changes I made and how they affected the game's performance. While writing it, I decided to take one more measurement and realized we had a problem. But before we can talk about that, we need to talk about how to measure time on the [Playdate](https://play.date/).
+
+![clock.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png)
 
 ## How to measure time
 
