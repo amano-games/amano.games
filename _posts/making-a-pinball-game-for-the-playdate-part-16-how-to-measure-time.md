@@ -121,6 +121,6 @@ The precision of the timer stays around `.12us` which is more than enough for th
 
 It's not ideal, since we are doing more work than an **unsigned int** API would need, which is why I [requested a way to access a high precision counter](https://devforum.play.date/t/similar-api-to-queryperformancecounter/25072). But it's good enough.
 
-Or so I thought.
+Or so I thought...
 
 But this post is getting long again, so I will tell you all about it in the next adventure. Meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
