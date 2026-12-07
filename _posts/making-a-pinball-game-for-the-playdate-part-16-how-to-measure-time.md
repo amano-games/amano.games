@@ -8,7 +8,7 @@ tags:
   - code
   - performance
 excerpt: How can you measure time on the Playdate with accuracy and precision.
-publish: false
+publish: true
 date: 2026-12-07
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png
@@ -32,9 +32,9 @@ My original plan was to write every day until December 26. From previous years I
 
 On Friday I started writing a list of the changes I made and how they affected the game's performance. While writing it, I decided to take one more measurement and realized we had a problem. But before we can talk about that, we need to talk about how to measure time on the [Playdate](https://play.date/).
 
-![clock.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png)
-
 ## How to measure time
+
+![clock.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png)
 
 When I was [writing my profiler](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-instrumentation-profiler), I fell into a rabbit hole on how to measure time, I learned from [Computer, Enhance!](https://www.computerenhance.com/) and from [sokol-time.h](https://github.com/floooh/sokol/blob/master/sokol_time.h) about the high precision timers available on desktop APIs.
 
