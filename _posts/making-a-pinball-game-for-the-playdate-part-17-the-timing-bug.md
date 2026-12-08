@@ -8,7 +8,7 @@ tags:
   - code
   - performance
 excerpt: How we found a 0.4ms bug on the Playdate OS.
-publish: false
+publish: true
 date: 2026-12-08
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug/graph.png
@@ -19,7 +19,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117752684652842557'
 ---
 
 Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
