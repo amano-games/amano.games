@@ -19,7 +19,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117747755028170020'
 ---
 
 Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
