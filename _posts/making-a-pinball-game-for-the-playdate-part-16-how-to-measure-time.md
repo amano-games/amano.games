@@ -125,4 +125,4 @@ It's not ideal, since we are doing more work than an **unsigned int** API would 
 
 Or so I thought...
 
-But this post is getting long again, so I will tell you all about it in the next adventure. Meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
+But this post is getting long again, so I will tell you all about it in the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug). Meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).

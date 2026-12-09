@@ -77,6 +77,10 @@ And there it was, the clocks kept drifting further apart. Every frame my clock w
 
 At this point I was sure it was an OS bug, so I started working on a minimal reproduction.
 
+I noticed an important detail, it only happened once after resetting the clock. And after testing a little bit more it always happened during the first millisecond.
+
+So to test I wrote a small function:
+
 ```c
 #define SPIN_US      1500
 
@@ -101,15 +105,13 @@ void measure(){
 }
 ```
 
-Every frame we reset the timer and go into a loop measuring time until **1.5ms** has passed. If there is a big jump between measurements we store it and then draw it to the screen.
+Each frame I call this function where I reset the timer and go into a loop measuring time until **1.5ms** has passed. If there is a big jump between measurements I store it and then draw it to the screen.
 
 ![graph.png](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug/graph.png)
 
-And there it was: a jump around the **1ms** mark after every reset. Every time, the clock measures more time than has actually passed.
-
 The bug doesn't happen if we don't reset the timer so there is something wrong happening when `resetElapsedTime` is called.
 
-For now I chose to reset the timer only after _16s_ pass so that the error happens once every 16 seconds and not every frame making the mitigating the issue.
+For now I chose to reset the timer only after 16 seconds so that the error happens less often.
 
 I have no idea why it happens but it happens every time. It also happens on _rev A_ but the reason I didn't notice it there is that the display actually seems to refresh a little faster, around `19.6ms` per frame and the error turned that into `20ms`.
 
