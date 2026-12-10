@@ -5,6 +5,7 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
+import type { Root as HastRoot, Element as HastElement } from 'hast';
 
 import {
   url,
@@ -14,6 +15,7 @@ import {
   email,
 } from 'lib/site';
 import type { Post } from 'types/post';
+import { getIsVideoUrl } from 'utils/video';
 
 const baseUrl = url;
 const date = new Date();
@@ -29,11 +31,43 @@ type RssPost = Pick<
   'slug' | 'title' | 'excerpt' | 'content' | 'authors' | 'date'
 >;
 
+function videoNodesConvert<T extends HastRoot | HastElement>(node: T): T {
+  const children = node.children.map((child) => {
+    if (child.type !== 'element') return child;
+    const { src, alt } = child.properties;
+    if (
+      child.tagName === 'img' &&
+      typeof src === 'string' &&
+      getIsVideoUrl(src)
+    ) {
+      return {
+        ...child,
+        tagName: 'video',
+        properties: {
+          src,
+          title: alt,
+          autoPlay: true,
+          loop: true,
+          muted: true,
+          playsInline: true,
+        },
+      };
+    }
+    return videoNodesConvert(child);
+  });
+  return { ...node, children };
+}
+
+function rehypeVideos() {
+  return (tree: HastRoot): HastRoot => videoNodesConvert(tree);
+}
+
 async function markdownToHtml(markdown: string) {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(rehypeVideos)
     .use(rehypeStringify)
     .process(markdown);
 

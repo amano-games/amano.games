@@ -14,7 +14,9 @@
   margin-top: var(--flow-space, 1em);
 }
 
-.c-rich-text img {
+.c-rich-text img,
+.c-rich-text video {
+  display: block;
   margin-left: auto;
   margin-right: auto;
   max-width: 100%;

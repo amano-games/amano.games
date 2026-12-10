@@ -8,6 +8,7 @@ import slugify from 'slugify';
 import { isValidElement } from 'react';
 
 import RichText from 'components/rich-text';
+import { getIsVideoUrl } from 'utils/video';
 import './styles.css';
 
 const SPOILER_PREFIX = 'spoiler: ';
@@ -92,6 +93,36 @@ function renderCode({
       {children}
     </code>
   );
+}
+
+function renderImage({
+  node: _node,
+  src,
+  alt,
+  ...props
+}: {
+  node?: unknown;
+  src?: string | Blob;
+  alt?: string;
+}) {
+  if (typeof src === 'string' && getIsVideoUrl(src)) {
+    return (
+      <video
+        className="c-markdown-video"
+        src={src}
+        aria-label={alt}
+        title={alt}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+      />
+    );
+  }
+
+  return <img src={src as string | undefined} alt={alt} {...props} />;
 }
 
 function getIsExternal(href?: string) {
@@ -190,6 +221,7 @@ function Markdown({ children = null, className }: Props) {
           code: renderCode,
           del: renderSpoiler,
           a: renderLinkExternalBlank,
+          img: renderImage,
           h1: renderHeading('h1'),
           h2: renderHeading('h2'),
           h3: renderHeading('h3'),
