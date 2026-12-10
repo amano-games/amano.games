@@ -9,7 +9,7 @@ tags:
   - performance
   - design
 excerpt: We use the serial message system in the Playdate to do some automations, and some pinball design talk.
-publish: false
+publish: true
 date: 2026-12-09
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/hint.png
@@ -20,7 +20,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117760179918650709'
 ---
 
 Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon Pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
