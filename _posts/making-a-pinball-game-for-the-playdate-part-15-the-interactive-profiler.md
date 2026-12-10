@@ -92,6 +92,9 @@ I used [Sokol](https://github.com/floooh/sokol) and [SokolGL](https://github.com
 
 ![iprof-sokol.gif](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/iprof-sokol.gif)
 
+> I just found out [Tsoding](https://tsoding.github.io/) made a similar thing to what I ended up doing on my profiler which is using callbacks for all the rendering API's so you can easily switch the graphics backed, you can see it working on his video!
+> https://www.youtube.com/watch?v=DaJWWePhRsM
+
 One thing IProf had that mine didn't was... well, colors. IProf uses a heat-like effect on zones whose timings fluctuate, so you can quickly tell which ones are jumping around.
 
 I could add a similar effect with dithering patterns, but I'd rather keep the profiler as cheap as possible, which means a single rectangle draw for all the row backgrounds.
