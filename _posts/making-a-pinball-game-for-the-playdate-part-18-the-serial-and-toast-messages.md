@@ -72,8 +72,6 @@ One of the first things I fixed was our function for drawing the 9-slices on toa
 
 I realized early on that this code was slow, and I had the idea to pre-render all the toast messages at the start of the game. I was running out of RAM, so first I tried caching the image only once, the first time the message is shown.
 
-![toast-messages-all.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/toast-messages-all.mp4)
-
 I normally don't like these solutions because you are doing something slow in a random frame, which can cause frame drops.
 
 I prefer to have a fixed budget on how many things always happen in a single frame. But for this case it seemed to work fine and I figured I could always go back and change it if it became an issue.
