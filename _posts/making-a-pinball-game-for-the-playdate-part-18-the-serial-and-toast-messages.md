@@ -12,7 +12,7 @@ excerpt: We use the serial message system in the Playdate to do some automations
 publish: false
 date: 2026-12-09
 cover:
-  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages
+  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/hint.png
 authors:
   - name: Mario
     url: https://merveilles.town/@mario_afk
@@ -68,7 +68,11 @@ Thankfully, that never happened to me and I didn't have to do any linker modific
 
 One of the first things I fixed was our function for drawing the 9-slices on toast messages, which was quite slow.
 
+![9-patch.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/9-patch.mp4)
+
 I realized early on that this code was slow, and I had the idea to pre-render all the toast messages at the start of the game. I was running out of RAM, so first I tried caching the image only once, the first time the message is shown.
+
+![toast-messages-all.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/toast-messages-all.mp4)
 
 I normally don't like these solutions because you are doing something slow in a random frame, which can cause frame drops.
 
@@ -86,6 +90,8 @@ Pinball is an old game and has evolved quite a bit, and one of my favorite parts
 
 Holding both flippers works well because at some point in your pinball journey you'll discover you can cradle the ball, and it changes the pace of the game: suddenly there's no pressure to hit the ball like a madman. You can stop, relax, and think about your next move.
 
+![craddle.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/craddle.mp4)
+
 As with any other game where you have to think a couple of moves ahead, what you want is information, and sometimes that information can be hard to parse in a table full of lights and bright colors. And as a designer, how do you hint to someone where they need to hit next, if you already have 10 flashing arrows pointing to different targets?
 
 Well, pinball tables normally have a screen where they try to put the most relevant information. You can put a message in there and hope that the player reads it, but they won't look up and risk losing the ball.
@@ -93,6 +99,8 @@ Well, pinball tables normally have a screen where they try to put the most relev
 You can show the message when they're cradling the ball, which you can detect because they're holding a flipper, but what if you have limited space and the information on the screen is already valuable, like the score and how many balls you have left? Then the player should have a way to choose the information they find relevant.
 
 If they hold both flippers, that's an _unnatural_ action that doesn't happen under normal gameplay but is super easy to do when you are already holding one of the flippers. Now you can map that action to anything you want!
+
+![hint.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/hint.mp4)
 
 It's not perfect. It has really low discoverability, especially in our game, as we don't tell the player anywhere they can do this, and by the time you find it you probably know all the hints already. But it doesn't hurt, and it's a mechanic I love and wanted to use somehow. If we ever make another pinball game, maybe we'll find a better use for it.
 
