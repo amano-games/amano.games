@@ -81,26 +81,26 @@ See you in the next adventure, [Part 03: The first level editor.](https://amano.
 
 Before I go go. I want to share a couple of links to resources that helped me tremendously with this. And on that note, I also want to tell you that doing a basic rigid body simulator is not that hard! If you are even a bit interested, you should try it! I don't regret it one bit, and you can have something fun happen quite fast.
 
-### [How to create a custom physics engine](https://code.tutsplus.com/series/how-to-create-a-custom-physics-engine--gamedev-12715) by [Randy Gaul](https://randygaul.github.io/)
+**[How to create a custom physics engine](https://code.tutsplus.com/series/how-to-create-a-custom-physics-engine--gamedev-12715) by [Randy Gaul](https://randygaul.github.io/)**
 
 By far the easiest of the bunch, you can follow along and have something working in a day, also Randy Gaul so if you haven't checked their libraries of CuteHeaders I highly recommend them.
 
-### [Game physics series by Allen Chou](https://allenchou.net/game-physics-series/)
+**[Game physics series by Allen Chou](https://allenchou.net/game-physics-series/)**
 
 A little bit more in depth and touch on more intermediate subjects, whenever I got stuck with a specific concept, I would try to read this article series, a lot of times it went over my head! But the little knowledge that I was able to absorb was super valuable.
 
-### [Rigid Body Dynamics by Chris Hecker](https://www.chrishecker.com/Rigid_Body_Dynamics#Physics_Articles)
+**[Rigid Body Dynamics by Chris Hecker](https://www.chrishecker.com/Rigid_Body_Dynamics#Physics_Articles)**
 
 Chris Hecker was mentioned quite a lot in the Hand Made Hero video series, so it was a nice surprise to find his name all over the place whenever I was searching for rigid body Dynamics.
 
-### [Physac a 2D physics header-only library in C by Victor Fisac](https://www.victorfisac.com/physac)
+**[Physac a 2D physics header-only library in C by Victor Fisac](https://www.victorfisac.com/physac)**
 
 Whenever I'm doing something new, I always feel more confident when I have the code of someone else I can read along with and digest. While doing anything in a new language and one that was so different from what I was used to, Physac helped me to double-check everything I was doing and make sure it made sense.
 
-### [Everything by Erin Catto](https://box2d.org/)
+**[Everything by Erin Catto](https://box2d.org/)**
 
 I don't really know where to start when linking things from Erin Catto. If you have worked for a while in games, probably you already know about Box2D and even maybe heard about Erin. What you may not know is that Box 2D is not at all as complicated as I thought it was! By the end of my work with the physics engine, my main source of reference was the Box2D and the [Box2D Lite source code](https://github.com/erincatto/box2d-lite). I didn't even realize that the intention behind **Box2D Lite** was to teach people on how to do physics simulations. Anyway, all the GDC presentations and all the code that Erin has written is excellent, and you should check it out.
 
-### [Solving Rigid Body Contacts](http://www.richardtonge.com/presentations/Tonge-2012-GDC-solvingRigidBodyContacts.pdf) by [Richard Tonge](http://www.richardtonge.com/)
+**[Solving Rigid Body Contacts](http://www.richardtonge.com/presentations/Tonge-2012-GDC-solvingRigidBodyContacts.pdf) by [Richard Tonge](http://www.richardtonge.com/)**
 
 At some point I got stuck with a weird behaviour we were having with multiple collisions in a single frame, I may talk a little more about it in a later post, but this presentation saved my ass. And now I'm forever a fan of [Antonio Signorini](<https://en.wikipedia.org/wiki/Antonio_Signorini_(physicist)>)
