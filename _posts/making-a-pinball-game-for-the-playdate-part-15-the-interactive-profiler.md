@@ -6,6 +6,7 @@ tags:
   - dotmp
   - playdate
   - code
+  - c
   - profiler
   - performance
 excerpt: We build a profiler tailored to the Playdate and our game.

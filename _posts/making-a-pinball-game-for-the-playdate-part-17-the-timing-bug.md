@@ -6,6 +6,7 @@ tags:
   - dotmp
   - playdate
   - code
+  - c
   - performance
 excerpt: How we found a 0.4ms bug on the Playdate OS.
 publish: true

@@ -6,6 +6,7 @@ tags:
   - dotmp
   - playdate
   - code
+  - c
   - performance
   - animation
 excerpt: 'How our animation system works and how we made it faster.'

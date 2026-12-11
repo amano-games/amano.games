@@ -8,7 +8,6 @@ tags:
   - code
   - profiler
   - performance
-  - c
 excerpt: What tools do you have when you try to optimize a game for the Playdate?
 publish: true
 date: 2026-12-01

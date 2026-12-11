@@ -6,6 +6,7 @@ tags:
   - dotmp
   - playdate
   - code
+  - c
   - performance
 excerpt: How can you measure time on the Playdate with accuracy and precision.
 publish: true
