@@ -42,3 +42,4 @@ yarn-error.log*
 # Local Netlify folder
 .netlify
 /tsconfig.tsbuildinfo
+next-env.d.ts
