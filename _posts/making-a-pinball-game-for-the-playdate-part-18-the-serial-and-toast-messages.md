@@ -102,4 +102,4 @@ If they hold both flippers, that's an _unnatural_ action that doesn't happen und
 
 It's not perfect. It has really low discoverability, especially in our game, as we don't tell the player anywhere they can do this, and by the time you find it you probably know all the hints already. But it doesn't hurt, and it's a mechanic I love and wanted to use somehow. If we ever make another pinball game, maybe we'll find a better use for it.
 
-But in the meantime, remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), and see you in the next adventure.
+But in the meantime, remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), and see you in the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct).
