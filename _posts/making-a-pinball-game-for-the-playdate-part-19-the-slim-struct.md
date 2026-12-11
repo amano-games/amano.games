@@ -1,0 +1,163 @@
+---
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct
+title: 'Making a pinball game for Playdate: Part 19 the slim struct'
+tags:
+  - pinball
+  - dotmp
+  - playdate
+  - code
+  - performance
+  - animation
+excerpt: 'How our animation system works and how we made it faster.'
+publish: false
+date: 2026-12-10
+cover:
+  url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct/fat-structs-animator.excalidraw.png'
+authors:
+  - name: Mario
+    url: https://merveilles.town/@mario_afk
+    mastodon: '@mario_afk@merveilles.town'
+mastodon:
+  host: merveilles.town
+  username: mario_afk
+  postId: ''
+---
+
+Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of our latest game, [Devils on the Moon Pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), every day until the 24 of December.
+
+If you enjoy this article, consider [wishlisting our game on Steam!](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) I will talk more about the PC version of the game in later logs, but every wishlist helps.
+
+---
+
+When I started measuring places where I could optimize the game, I saw the animation system was taking around **2ms**. For comparison rendering all the elements in the screen took **5ms** and our animation system is really simple, something was wrong.
+
+## How it worked
+
+We grab all the entities in the game that have an animation component, calculate the current frame of the animation, update the sprite, and check if the animation finished this frame so we can fire an `animation_finished` event.
+
+```c
+void animation_sys_upd(struct game *game) {
+	u32 timestamp_ms = game.timestamp_ms;
+	struct arr_handles *handles = game_query_component(game, C_ANIMATOR);
+	for (int i = 0; i < handles.len; ++i) {
+		struct entity *entity = game_query_entity(game, handles.items[i]);
+		struct animation *ani = &entity->animator.animation;
+
+		if(!ani->is_stopped) {
+			struct sprite *spr  = &entity->sprite;
+			int frame = animation_frame_get(animation, timestamp_ms);
+			spr.texture_rect.x = spr.texture_rect.w * frame;
+			if(animation_is_finished(ani, timestamp_ms)){
+				ani->is_stopped = true;
+				game_event_do(game, ANIMATION_FINISHED, frame);
+			}
+		}
+	}
+}
+```
+
+We have around **460** entities in our game, of them **140** have an animator, this means this loop is running **140** times.
+
+To optimize the sprite rendering the first thing we did was to only render things that are actually on the screen, this was really easy as most of the sprites in our game stay in the same place during the whole session, so we used our existing [spatial partitioning](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-05-the-spatial-partition) system to give me all the entities that are visible in the screen.
+
+The problem with animation is that it keeps running even when it's not in the screen, you might have punched a diablo while moving supper fast and quickly getting it out of view, but a lot of our game logic is attached to that `ANIMATION_FINISHED` event. We need to know when the animation starts, and after that we check every frame even if the entity with the animation is not in view.
+
+What we don't need to do however is to update the sprite when the entity is not visible in the screen. But if you pay attention to the code, we are not doing that much, so it shouldn't make a big difference if we skip that.
+
+_More on that hard-coded sprite sheet direction in a later post._
+
+If we split this system in two parts we get something like this:
+
+```c
+void animation_sys_upd(struct game *game) {
+	u32 timestamp_ms = game.timestamp_ms;
+	struct arr_handles *handles = game_query_component(game, C_ANIMATOR);
+	for (int i = 0; i < handles.len; ++i) {
+		struct entity *entity = game_query_entity(game, handles.items[i]);
+		struct animation *ani = &entity->animator.animation;
+
+		if(!ani->is_stopped) {
+			if(animation_is_finished(ani, timestamp_ms)){
+				ani->is_stopped = true;
+				game_event_do(game, ANIMATION_FINISHED, frame);
+			}
+		}
+	}
+}
+
+void animation_sys_upd_spr(struct game *game) {
+	u32 timestamp_ms = game.timestamp_ms;
+	struct arr_handles *handles = game_query_rec(game, game->camera.rect);
+
+	for (int i = 0; i < handles.len; ++i) {
+		struct entity *entity = game_query_entity(game, handles.items[i]);
+		struct animation *ani = &entity->animator.animation;
+
+		if(!ani->is_stopped) {
+			struct sprite *spr  = &entity->sprite;
+			int frame = animation_frame_get(animation, timestamp_ms);
+			spr.texture_rect.x = spr.texture_rect.w * frame;
+		}
+	}
+}
+```
+
+This doesn't seem like a big change but we only have around **60** sprites visible at any given time, so now we only update the sprite for those _50_ elements instead of the **140** entities with animations in the game.
+
+One cost that might not be clear with this examples is how much unnecessary memory we are fetching on each update.
+
+Something you will noticed quite fast when working with the Playdate is that memory is really slow.
+
+## Enflacando la entidad
+
+Back in [devlog 08, the entities and their components](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-08-the-entities-and-their-components), I talked about the structure of our entities and how they work.
+
+It is mainly a concept known as a [fat struct](https://www.youtube.com/watch?v=wo84LFzx5nI) with all possible components inside of it and a bitflag field that records which component the entity has.
+
+And one of the things I hinted at that point is that thanks to the architectural decisions it would be easy to change where in memory the components are stored.
+
+With a fat struct each entity is about **5KB** of data, a rev A Playdate has **4KB** of data cache, this means that every time we go in a loop and iterate on an array of entities, for each entity the cache gets discarded and the CPU fetches new data.
+
+And a lesson we learned from an [old post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-04-the-image-format):
+![Cache miss](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-04-the-image-format/cache-miss.jpg)
+[From Game Engine Architecture by Jason Gregory](https://www.gameenginebook.com/)
+
+Not only that but less than half of our entities have animators, so there is a big chance that the next entity in memory is skipped all together.
+![fat-structs-animator.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct/fat-structs-animator.excalidraw.svg)
+
+What we know is that our animation system needs to update **140** entities, each frame no matter what, but it doesn't need to fetch all the data of each entity each time.
+
+So if we move where the animation data is stored in memory we could compress the distance between each element quite a bit.
+
+![slim-struct-animator.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct/slim-struct-animator.excalidraw.svg)
+
+And for the part where we need more data, and need to do more work, we optimize using the spatial hashing and only updating the entities that are necessary.
+
+A couple of other critical systems had the same issue, the **sensor** system that checks when the ball enters a some geometry and the **physics** system which well, handles the physics. Both of this system only need their own data to work, and iterate every frame over a list of entities.
+
+So now this is how our world looks like:
+
+```c
+#define MAX_ENTITIES 400
+
+struct entity {
+	u32 id;
+	u32 components;
+	// small components
+};
+
+struct game {
+	struct entity entities[MAX_ENTITIES];
+	struct animator animators[MAX_ENTITIES];
+	struct body bodies[MAX_ENTITIES];
+	struct sensor sensors[MAX_ENTITIES];
+}
+```
+
+Really similar to that [old post](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-08-the-entities-and-their-components).
+
+With all this changes the animation system now takes half of what it used to, so around **1ms** and the physics and sensor system won another **1ms** as well.
+
+Little by little I was making progress to get 50FPS on the rev A Playdates.
+
+Remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), and see you in the next adventure.
