@@ -10,8 +10,8 @@
   text-align: center;
 }
 
-.c-devlog-other-posts-keep-reading-info,
-.c-devlog-other-posts-keep-reading-info > * {
+.c-devlog-other-posts-keep-reading .c-devlog-other-posts-keep-reading-info,
+.c-devlog-other-posts-keep-reading .c-devlog-other-posts-keep-reading-info > * {
   max-width: none;
   width: 100%;
   margin-left: auto;

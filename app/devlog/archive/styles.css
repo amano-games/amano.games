@@ -75,16 +75,21 @@
   background-color: var(--yellow);
 }
 
-.p-devlog-archive-header-info,
-.p-devlog-archive-header-info > * {
+.p-devlog-archive-header .p-devlog-archive-header-info,
+.p-devlog-archive-header .p-devlog-archive-header-info > * {
   max-width: none;
   width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   text-align: center;
 }
 
-.p-devlog-archive-count {
+.p-devlog-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-01);
   color: var(--gray);
-  text-align: center;
+  font-family: var(--font-mono);
 }
 
 @media screen and (max-width: 900px) {

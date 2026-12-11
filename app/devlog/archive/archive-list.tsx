@@ -20,10 +20,24 @@ const dateFormat = new Intl.DateTimeFormat('en-UK', {
   year: 'numeric',
 });
 
+const wordFormat = new Intl.NumberFormat('en-US');
+
+function wordsCount(content: string) {
+  return content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .split(/\s+/)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+}
+
 export function archivePostsGet() {
-  return postsAllGet(['publish', 'title', 'date', 'slug', 'tags']).filter(
-    (item) => item.publish
-  );
+  return postsAllGet(['publish', 'title', 'date', 'slug', 'tags', 'content'])
+    .filter((item) => item.publish)
+    .map(({ content, ...item }) => ({
+      ...item,
+      words: wordsCount(content ?? ''),
+    }));
 }
 
 export function archivePostYear(item: Pick<Post, 'date'>) {
@@ -44,7 +58,9 @@ export function archiveTagsGet() {
 
 type Props = {
   title: string;
-  posts: Pick<Post, 'title' | 'date' | 'slug' | 'tags'>[];
+  posts: (Pick<Post, 'title' | 'date' | 'slug' | 'tags'> & {
+    words: number;
+  })[];
   filtered?: boolean;
   tagActive?: string;
 };
@@ -62,6 +78,8 @@ export default function ArchiveList({
     acc[key] = group;
     return acc;
   }, {});
+
+  const words = posts.reduce((acc, item) => acc + item.words, 0);
 
   return (
     <div className="p-devlog-archive wrapper -inverted">
@@ -135,9 +153,14 @@ export default function ArchiveList({
           );
         })}
       </Box>
-      <span className="p-devlog-archive-count">
-        {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-      </span>
+      <div className="p-devlog-stats">
+        <span>
+          {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+        </span>
+        <span>
+          {wordFormat.format(words)} {words === 1 ? 'word' : 'words'}
+        </span>
+      </div>
     </div>
   );
 }
