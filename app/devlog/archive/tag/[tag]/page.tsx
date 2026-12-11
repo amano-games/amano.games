@@ -42,6 +42,12 @@ export default async function ArchiveTag({ params }: Props) {
   }
 
   return (
-    <ArchiveList title={`#${tag}`} posts={posts} tagActive={tag} filtered />
+    <ArchiveList
+      title={`#${tag}`}
+      posts={posts}
+      tagActive={tag}
+      gridHref={archiveTagHref(tag, 'grid')}
+      filtered
+    />
   );
 }

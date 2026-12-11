@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Box from 'components/box';
 import Markdown from 'components/markdown';
 import PostAuthors from 'components/post-authors';
-import { archiveTagHref } from 'lib/archive';
+import { archiveTagHref, type ArchiveView } from 'lib/archive';
 import type { Author, PostCover } from 'types/post';
 import './styles.css';
 
@@ -24,6 +24,7 @@ type Props = {
   className?: string;
   featured?: boolean;
   excerpt?: string;
+  tagView?: ArchiveView;
 };
 
 function PostPreview({
@@ -36,6 +37,7 @@ function PostPreview({
   tags = [],
   cover,
   excerpt,
+  tagView = 'list',
 }: Props) {
   const customClassName = classNames('c-post-preview', '-inverted', className, {
     'c-post-preview-featured': featured,
@@ -71,7 +73,7 @@ function PostPreview({
           <div className="c-post-preview-tags">
             {tags.map((tag) => {
               return (
-                <Link key={tag} href={archiveTagHref(tag)}>
+                <Link key={tag} href={archiveTagHref(tag, tagView)}>
                   #{tag}
                 </Link>
               );

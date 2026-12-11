@@ -84,12 +84,25 @@
   text-align: center;
 }
 
+.p-devlog-archive-grid {
+  width: 100%;
+  display: grid;
+  grid-gap: var(--spacing-04);
+  grid-template-columns: repeat(auto-fill, minmax(415px, 1fr));
+}
+
 .p-devlog-stats {
   display: flex;
   justify-content: space-between;
   gap: var(--spacing-01);
   color: var(--gray);
   font-family: var(--font-mono);
+}
+
+@media screen and (max-width: 800px) {
+  .p-devlog-archive-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media screen and (max-width: 900px) {

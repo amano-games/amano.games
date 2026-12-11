@@ -41,5 +41,12 @@ export default async function ArchiveYear({ params }: Props) {
     notFound();
   }
 
-  return <ArchiveList title={year} posts={posts} filtered />;
+  return (
+    <ArchiveList
+      title={year}
+      posts={posts}
+      gridHref={archiveYearHref(year, 'grid')}
+      filtered
+    />
+  );
 }

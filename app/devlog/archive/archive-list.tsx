@@ -1,9 +1,14 @@
 import Link from 'next/link';
 
 import { postsAllGet } from 'lib/api';
-import { archiveTagHref, archiveYearHref } from 'lib/archive';
+import {
+  archiveHref,
+  archiveTagHref,
+  archiveYearHref,
+  type ArchiveView,
+} from 'lib/archive';
 import { devlogSubscribeInfo } from 'lib/site';
-import type { Post } from 'types/post';
+import type { Post, PostField } from 'types/post';
 
 import Box from 'components/box';
 import Markdown from 'components/markdown';
@@ -31,8 +36,10 @@ function wordsCount(content: string) {
     .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
-export function archivePostsGet() {
-  return postsAllGet(['publish', 'title', 'date', 'slug', 'tags', 'content'])
+const ARCHIVE_FIELDS = ['publish', 'title', 'date', 'slug', 'tags'] as const;
+
+export function archivePostsGet<T extends PostField = never>(fields: T[] = []) {
+  return postsAllGet([...ARCHIVE_FIELDS, ...fields, 'content'])
     .filter((item) => item.publish)
     .map(({ content, ...item }) => ({
       ...item,
@@ -56,6 +63,54 @@ export function archiveTagsGet() {
   return [...tags];
 }
 
+type ArchiveHeaderProps = {
+  title: string;
+  filtered?: boolean;
+  view?: ArchiveView;
+};
+
+export function ArchiveHeader({
+  title,
+  filtered = false,
+  view = 'list',
+}: ArchiveHeaderProps) {
+  return (
+    <header className="p-devlog-archive-header">
+      <div className="p-devlog-archive-header-row">
+        <h1 className="p-devlog-archive-header-title">{title}</h1>
+        {filtered ? (
+          <Link href={archiveHref(view)} className="c-pill-button">
+            All posts
+          </Link>
+        ) : null}
+      </div>
+      <Markdown className="p-devlog-archive-header-info -inverted">
+        {devlogSubscribeInfo}
+      </Markdown>
+    </header>
+  );
+}
+
+type ArchiveStatsProps = {
+  posts: { words: number }[];
+  view: { href: string; label: string };
+};
+
+export function ArchiveStats({ posts, view }: ArchiveStatsProps) {
+  const words = posts.reduce((acc, item) => acc + item.words, 0);
+  return (
+    <div className="p-devlog-stats">
+      <span>
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+      </span>
+      <Link href={view.href}>{view.label}</Link>
+      <span>
+        {wordFormat.format(words)} {words === 1 ? 'word' : 'words'}
+      </span>
+    </div>
+  );
+}
+
 type Props = {
   title: string;
   posts: (Pick<Post, 'title' | 'date' | 'slug' | 'tags'> & {
@@ -63,6 +118,7 @@ type Props = {
   })[];
   filtered?: boolean;
   tagActive?: string;
+  gridHref?: string;
 };
 
 export default function ArchiveList({
@@ -70,6 +126,7 @@ export default function ArchiveList({
   posts,
   filtered = false,
   tagActive,
+  gridHref = archiveHref('grid'),
 }: Props) {
   const list = posts.reduce<Record<string, Props['posts']>>((acc, item) => {
     const key = archivePostYear(item);
@@ -79,23 +136,9 @@ export default function ArchiveList({
     return acc;
   }, {});
 
-  const words = posts.reduce((acc, item) => acc + item.words, 0);
-
   return (
     <div className="p-devlog-archive wrapper -inverted">
-      <header className="p-devlog-archive-header">
-        <div className="p-devlog-archive-header-row">
-          <h1 className="p-devlog-archive-header-title">{title}</h1>
-          {filtered ? (
-            <Link href="/devlog/archive" className="c-pill-button">
-              All posts
-            </Link>
-          ) : null}
-        </div>
-        <Markdown className="p-devlog-archive-header-info -inverted">
-          {devlogSubscribeInfo}
-        </Markdown>
-      </header>
+      <ArchiveHeader title={title} filtered={filtered} />
       <Box inverted>
         {[...Object.entries(list)].reverse().map(([key, value]) => {
           return (
@@ -153,14 +196,10 @@ export default function ArchiveList({
           );
         })}
       </Box>
-      <div className="p-devlog-stats">
-        <span>
-          {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-        </span>
-        <span>
-          {wordFormat.format(words)} {words === 1 ? 'word' : 'words'}
-        </span>
-      </div>
+      <ArchiveStats
+        posts={posts}
+        view={{ href: gridHref, label: 'Grid view' }}
+      />
     </div>
   );
 }
