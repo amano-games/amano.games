@@ -8,7 +8,7 @@ tags:
   - code
   - performance
   - c
-excerpt: How our animation system works and how we made it faster.
+excerpt: What is an undefined behavior? and how can we circumvent it.
 publish: true
 date: 2026-12-11
 cover:
