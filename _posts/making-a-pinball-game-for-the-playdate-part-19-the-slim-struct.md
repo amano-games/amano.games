@@ -6,9 +6,9 @@ tags:
   - dotmp
   - playdate
   - code
-  - c
   - performance
   - animation
+  - c
 excerpt: 'How our animation system works and how we made it faster.'
 publish: true
 date: 2026-12-10
@@ -163,4 +163,4 @@ With all these changes, the animation system now takes half the time it used to,
 
 Little by little I was making progress to get 50FPS on the rev A Playdates.
 
-Remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), and see you in the next adventure.
+Remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), and see you in the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-20-the-undefined-behavior).
