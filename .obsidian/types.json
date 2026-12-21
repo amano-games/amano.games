@@ -1,0 +1,31 @@
+{
+  "types": {
+    "title": "text",
+    "name": "text",
+    "subtitle": "text",
+    "badge": "text",
+    "action": "text",
+    "excerpt": "text",
+    "date": "date",
+    "tags": "tags",
+    "publish": "checkbox",
+    "featured": "checkbox",
+    "show_links": "checkbox",
+    "order": "number",
+    "trailer": "text",
+    "itch": "text",
+    "newgrounds": "text",
+    "lexaloffle": "text",
+    "steam": "text",
+    "catalog": "text",
+    "presskit": "text",
+    "wishlist": "text",
+    "pitch_deck": "text",
+    "avatar": "text",
+    "web": "text",
+    "email": "text",
+    "twitter": "text",
+    "instagram": "text",
+    "s3_path": "text"
+  }
+}

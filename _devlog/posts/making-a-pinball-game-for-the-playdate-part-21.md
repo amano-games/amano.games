@@ -1,0 +1,80 @@
+---
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons
+title: Subdividing polygons
+tags:
+  - pinball
+  - dotmp
+  - playdate
+  - code
+  - performance
+  - c
+excerpt: Improve performance by doing some things amano.
+publish: false
+date: 2026-12-21
+cover:
+  url:
+authors:
+  - name: Mario
+    url: https://merveilles.town/@mario_afk
+    mastodon: '@mario_afk@merveilles.town'
+mastodon:
+  host: merveilles.town
+  username: mario_afk
+  postId: ''
+---
+
+Welcome to this [December adventure](https://eli.li/december-adventure), where I will try to write about the process of making our latest game, [Devils on the Moon Pinball](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/), every day until the 24th of December.
+
+If you enjoy this article, consider [wishlisting our game on Steam!](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/) I will talk more about the PC version of the game in later logs, but every wishlist helps.
+
+---
+
+One thing I was pretty confident about was my broad phase collision detection, but after measuring how much it was taking I realized there where some improvements I could do.
+
+How we author the pinball table is that Jp or I start adding colliders to the table, a lot of them are polygons and it would be really annoying if you had to make sure all your polygons are concave while you are designing.
+
+We came from another tool that automatically subdivides the polygons and makes sure they are all concave. But when we started using Tiled we lost that functionality and I had to do something myself. For a while I was using a JavaScript library to subdivide the polygons but after some time I decided to do it in C. In part to simplify in part just to learn how you do that.
+
+The easiest algorithm I found was to first do something called ear clipping where you triangulize the polygon. After that we go through all the edges we can merge together and check if the resulting polygon is concave.
+
+This works well enough and most importantly I understand it but it does have its problems.
+
+It tends to generate long polygons that occupy multiple cells of my grid I had a couple of options. Change The algorithm and use something more complex that would generate more balanced polygons or just subdivide by hand.
+
+Then I red an article from Erin Cato who says that there is no better algorithm that just subdividing by hand. So We can do that but we need a good way to visualize which polygons would be good candidates to subdivide and not try to go one by one.
+
+Ok it’s not great but it gets the job done!
+
+After going trough the table and changing the polygons something unexpected started to happen.
+
+## Entities and their collision
+
+Something that I had to handle from the start is what do we do when we subdivide a polygon?
+
+The polygon is the Collision shape of a rigid body which is a component of an entity. When we subdivide the polygon we can store it in the same rigid body therefore having an array of collision shapes per rigid body, or making a new entity and putting the new polygon there.
+
+At first making a new entity sounded like the simplest option but it has a couple of drawbacks. We have a unique Id that comes from Tiled, so generating a new entity would mean also generating a new ID and any connection that happened based on the ID would be lost or needed to be handled, for example:
+
+---
+
+---
+
+So the next option is to allow each rigid body to have an array of collision shapes instead of a single one. If you are doing manual memory management you will quickly realized the easiest thing most of the time is to have a pool of elements all which use the same amount of memory so deallocating one just means removing it from the pool and allocating one just means grabbing an available element from the pool.
+
+The problem is that the amount of memory each element is going to use is the memory the biggest element needs.
+
+So when we started subdividing the polygons I added a log line that would tell me how many collisions shapes was the max we needed to store and adjust my rigid body based on that.
+
+When we subdivided by hand the polygons that number started to go down and then we looked for the polygons that had the most subdivisions.
+
+We subdivided those and ended up having to use way less of memory per rigid body!
+
+## Test less polygons
+
+The main reason why we manually subdivide the polygons is to test the smallest amount of polygons as possible in each cell of our grid.
+
+And it pay of, so I started to look around places I could skip other polygons, something that is obvious in hindsight is that when we are doing the grid check we already have the bounding box of the ball and the collision shapes on the pinball table.
+
+And what I used to do was to collect all the shapes that overlapped the cells the ball overlapped and then do their narrow check with a ball vs polygon check.
+
+But a lot of times the polygons are not actually colliding with the ball so we could just skip them and the only information we needed at that point was if they overlap or not, so now before doing the narrow collision check I also discard any shape that it’s bounding box is not colliding with the ball.

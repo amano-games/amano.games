@@ -48,5 +48,6 @@ next-env.d.ts
 .obsidian/workspace*.json
 .obsidian/cache
 .obsidian/plugins/*/data.json
+!.obsidian/plugins/obsidian-linter/data.json
 .obsidian/plugins/*/node_modules/
 .trash/
