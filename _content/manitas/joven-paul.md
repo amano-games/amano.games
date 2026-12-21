@@ -1,6 +1,6 @@
 ---
 email: jovenpaul.i@gmail.com
-itchio: 'https://joven-paul.itch.io/'
+itch: 'https://joven-paul.itch.io/'
 subtitle: Art & Music
 web: 'https://jovenpaul.com'
 avatar: /jp.png

@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("_content/manitas")
+formulas:
+  title_link: file.asLink(if(title, title, file.basename))
+properties:
+  formula.title_link:
+    displayName: Title
+views:
+  - type: table
+    name: Manitas
+    order:
+      - order
+      - formula.title_link
+      - subtitle
+      - email
+      - web
+      - itch
+      - avatar
+      - instagram
+      - mastodon
+      - twitter
+    sort:
+      - property: order
+        direction: ASC

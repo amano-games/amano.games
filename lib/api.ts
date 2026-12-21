@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 
 import type { Post, PostField } from 'types/post';
 
-const postsDirectory = join(process.cwd(), '_posts');
+const postsDirectory = join(process.cwd(), '_devlog', 'posts');
 
 export function isEnoent(error: unknown) {
   return (
@@ -16,7 +16,7 @@ export function isEnoent(error: unknown) {
 }
 
 export function postsAllSlugsGet() {
-  return fs.readdirSync(postsDirectory);
+  return fs.readdirSync(postsDirectory).filter((file) => file.endsWith('.md'));
 }
 
 // Normalize post dates to YYYY/MM/DD.

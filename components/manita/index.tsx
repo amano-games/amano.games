@@ -23,7 +23,7 @@ function Manita({
   subtitle,
   avatar,
   description,
-  itchio,
+  itch,
   mastodon = null,
   twitter = null,
   web,
@@ -43,7 +43,7 @@ function Manita({
     },
     {
       label: 'itchio',
-      href: itchio,
+      href: itch,
       icon: <Itch />,
     },
   ];

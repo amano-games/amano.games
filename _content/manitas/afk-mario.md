@@ -1,11 +1,11 @@
 ---
 email: afk@ellugar.co
-itchio: 'https://afk-mario.itch.io/'
+itch: https://afk-mario.itch.io/
 subtitle: CODE
-mastodon: 'https://merveilles.town/@mario_afk'
-web: 'https://ellugar.co'
+mastodon: https://merveilles.town/@mario_afk
+web: https://ellugar.co
 avatar: /afk.png
-twitter: ''
+twitter:
 instagram: ''
 title: AFK Mario
 order: 1

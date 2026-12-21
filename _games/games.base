@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.inFolder("_games")
+    - file.name == "index"
+formulas:
+  slug: file.folder.split("/")[1]
+properties:
+  note.name:
+    displayName: Name
+  formula.slug:
+    displayName: Slug
+  note.subtitle:
+    displayName: Platform
+views:
+  - type: table
+    name: Games
+    order:
+      - order
+      - featured
+      - publish
+      - name
+      - formula.slug
+      - subtitle
+      - badge
+      - action
+      - steam
+      - catalog
+      - itch
+      - trailer
+    sort:
+      - property: order
+        direction: ASC

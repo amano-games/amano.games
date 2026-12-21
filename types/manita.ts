@@ -3,7 +3,7 @@ export type Manita = {
   subtitle: string;
   avatar: string;
   description: string;
-  itchio: string;
+  itch: string;
   web: string;
   twitter?: string | null;
   mastodon?: string | null;
