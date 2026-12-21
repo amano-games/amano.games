@@ -1,0 +1,20 @@
+{
+	"name": "media-to-s3",
+	"version": "1.1.0",
+	"description": "Upload local note images and videos to S3-compatible storage and replace links with a public CDN URL.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node --experimental-strip-types --test src/s3-url.test.ts"
+	},
+	"keywords": [],
+	"license": "0-BSD",
+	"devDependencies": {
+		"@types/node": "^22.15.17",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}
