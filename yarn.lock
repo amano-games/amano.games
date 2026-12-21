@@ -1938,6 +1938,16 @@
     "@eslint/core" "^0.17.0"
     levn "^0.4.1"
 
+"@fontsource/kiwi-maru@^5.3.2":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@fontsource/kiwi-maru/-/kiwi-maru-5.3.2.tgz#c89698fb055b5e613b5519ba9f2a261be82916f0"
+  integrity sha512-keOak1bZMge3/x+j2Z0cb2jZ+NLIJdmKUjMt00qTwEV1nN0xteWdshZkYSGC+b27R4RADgYIE2Y4xMi2MUlX2w==
+
+"@fontsource/space-mono@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/space-mono/-/space-mono-5.3.1.tgz#5c0f75eb05e5d10abac9f79b3a5592fe61d3ce7b"
+  integrity sha512-9GvOsaKXmry6gyltiNRn9fziPrYSHnAL6icqdl5KSujwjFFLaaaBjjSpZHg93LLYeoO9CQTTGpq+BH/bTmifDw==
+
 "@humanfs/core@^0.19.1":
   version "0.19.1"
   resolved "https://registry.yarnpkg.com/@humanfs/core/-/core-0.19.1.tgz#17c55ca7d426733fe3c561906b8173c336b40a77"
