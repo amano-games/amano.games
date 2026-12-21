@@ -1,4 +1,6 @@
-.c-markdown-code-wrapper {
+.c-markdown-code-wrapper pre {
+  overflow-x: auto;
+  line-height: 1.5;
   border-radius: var(--spacing-01);
   padding: var(--spacing-01) var(--spacing-02);
 }

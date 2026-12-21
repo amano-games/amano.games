@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import Box from 'components/box';
-import Markdown from 'components/markdown';
+import Markdown from 'components/markdown/plain';
 import Comment from 'components/comment';
 import type { CommentData } from 'components/comment';
 
