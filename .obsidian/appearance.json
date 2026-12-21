@@ -1,5 +1,7 @@
 {
   "showRibbon": false,
-  "accentColor": "#ffbc2f",
-  "theme": "obsidian"
+  "accentColor": "",
+  "theme": "system",
+  "enabledCssSnippets": [],
+  "cssTheme": "Writer"
 }

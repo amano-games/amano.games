@@ -1,1 +1,7 @@
-["table-editor-obsidian", "tldraw", "obsidian-linter", "media-to-s3"]
+[
+  "table-editor-obsidian",
+  "tldraw",
+  "obsidian-linter",
+  "media-to-s3",
+  "shiki-highlighter"
+]

@@ -1,0 +1,120 @@
+/* Writer: the Sublime Text "Writter" profile (tonsky's Writer scheme + Writer font). */
+
+body {
+  --font-text-theme: 'Writer', var(--font-default);
+  --font-monospace-theme: 'Writer', var(--font-monospace-default);
+
+  /* wrap_width: 72, draw_centered, margin: 10 */
+  --file-line-width: 72ch;
+  --file-margins-x: 10px;
+
+  /* headings: bold, text size (the inline title follows h1) */
+  --h1-size: 1em;
+  --h2-size: 1em;
+  --h3-size: 1em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+  --h1-line-height: var(--line-height-normal);
+  --h2-line-height: var(--line-height-normal);
+  --h3-line-height: var(--line-height-normal);
+  --h4-line-height: var(--line-height-normal);
+
+  --code-size: 1em;
+
+  /* links: text color, underlined */
+  --link-color: var(--text-normal);
+  --link-color-hover: var(--text-normal);
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --link-unresolved-color: var(--text-normal);
+}
+
+.theme-light {
+  --writer-bg: #f7f7f7;
+  --writer-fg: #1a1a1a;
+  --writer-faint: #c6c5c2;
+  --writer-raw: #edeeed;
+  --writer-caret: #2bc0ff;
+  --writer-border: #e4e4e4;
+  --writer-selection: #c3e9f9;
+  --writer-highlight: #ffbc5d;
+
+  /* default accent; the Settings accent color overrides it */
+  --accent-h: 198;
+  --accent-s: 100%;
+  --accent-l: 58%;
+}
+
+.theme-dark {
+  --writer-bg: #0e1415;
+  --writer-fg: #cbcccc;
+  --writer-faint: #706f70;
+  --writer-raw: #262626;
+  --writer-caret: #55bbe7;
+  --writer-border: #262626;
+  --writer-selection: #29434e;
+  --writer-highlight: #fffd54;
+
+  --accent-h: 198;
+  --accent-s: 75%;
+  --accent-l: 62%;
+}
+
+.theme-light,
+.theme-dark {
+  --background-primary: var(--writer-bg);
+  --background-primary-alt: var(--writer-bg);
+  --background-secondary: var(--writer-bg);
+  --background-secondary-alt: var(--writer-bg);
+  --background-modifier-border: var(--writer-border);
+  --text-normal: var(--writer-fg);
+  --text-faint: var(--writer-faint);
+  --text-selection: var(--writer-selection);
+  --text-highlight-bg: var(--writer-highlight);
+  --caret-color: var(--writer-caret);
+
+  --code-background: var(--writer-raw);
+}
+
+/* draw_indent_guides: false (notes only; the sidebar keeps its guides) */
+.markdown-source-view,
+.markdown-preview-view {
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: transparent;
+}
+
+/* gutter: false. Fold arrows invisible but clickable; folded ones still show */
+.markdown-source-view .collapse-indicator,
+.markdown-preview-view .collapse-indicator {
+  opacity: 0 !important;
+}
+
+.markdown-source-view .is-collapsed .collapse-indicator,
+.markdown-preview-view .is-collapsed .collapse-indicator {
+  opacity: 1 !important;
+}
+
+/* scroll_past_end: 0.5 */
+body .markdown-source-view.mod-cm6 .cm-sizer {
+  --editor-bottom-space: 50vh;
+}
+
+/* markdown punctuation (#, **, [](), urls) is faint */
+.markdown-source-view .cm-formatting,
+.markdown-source-view .cm-url,
+.markdown-source-view .cm-formatting-link,
+.markdown-source-view .cm-formatting-link-string {
+  color: var(--writer-faint);
+}
+
+/* ==highlight== text is black on yellow in both modes */
+.markdown-rendered mark,
+.markdown-source-view .cm-highlight {
+  color: #000;
+}
