@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-20-the-undefined-behavior
+publish: true
+date: 2026-12-11
 title: 'Making a pinball game for Playdate: Part 20, the undefined behavior'
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - performance
   - c
 excerpt: What is an undefined behavior? and how can we circumvent it.
-publish: true
-date: 2026-12-11
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-20-the-undefined-behavior
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-20-the-undefined-behavior/undefined-behavior-cover.png'
 authors:

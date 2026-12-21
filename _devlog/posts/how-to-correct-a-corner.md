@@ -1,6 +1,7 @@
 ---
+publish: true
+date: 2021-07-05
 title: 'How to correct a corner'
-excerpt: 'There are many techniques that you can apply so that a platformer game feels good. One of those is corner correction.'
 tags:
   - PICO-8
   - collisions
@@ -9,8 +10,7 @@ tags:
   - playdate
   - pullfrog
   - physics
-date: 2021-07-05
-publish: true
+excerpt: 'There are many techniques that you can apply so that a platformer game feels good. One of those is corner correction.'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

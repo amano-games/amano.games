@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons
+publish: false
+date: 2026-12-21
 title: Subdividing polygons
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - performance
   - c
 excerpt: Improve performance by doing some things amano.
-publish: false
-date: 2026-12-21
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons
 cover:
   url:
 authors:

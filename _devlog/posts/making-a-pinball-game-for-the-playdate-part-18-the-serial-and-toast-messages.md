@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages
+publish: true
+date: 2026-12-09
 title: 'Making a pinball game for Playdate: Part 18, the serial and toast messages'
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - performance
   - design
 excerpt: We use the serial message system in the Playdate to do some automations, and some pinball design talk.
-publish: true
-date: 2026-12-09
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-18-the-serial-and-toast-messages/hint.png
 authors:

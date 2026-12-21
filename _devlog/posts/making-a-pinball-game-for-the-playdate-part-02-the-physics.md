@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-02
 title: 'Making a pinball game for Playdate: Part 02, the physics'
 tags:
   - playdate
@@ -9,8 +11,6 @@ tags:
   - collisions
   - code
 excerpt: "Let's talk about physics."
-publish: true
-date: 2024-12-02
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-02-the-physics/pikuma-03.gif
 authors:

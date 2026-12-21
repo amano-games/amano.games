@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug
+publish: true
+date: 2026-12-08
 title: 'Making a pinball game for Playdate: Part 17, the timing bug'
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - c
   - performance
 excerpt: How we found a 0.4ms bug on the Playdate OS.
-publish: true
-date: 2026-12-08
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-17-the-timing-bug/graph.png
 authors:

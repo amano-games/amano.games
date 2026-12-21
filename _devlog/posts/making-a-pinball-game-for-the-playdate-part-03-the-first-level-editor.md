@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-03
 title: 'Making a pinball game for Playdate: Part 03, the first level editor'
 tags:
   - playdate
@@ -8,8 +10,6 @@ tags:
   - tiled
   - code
 excerpt: 'How did we choose our first level editor for the game?'
-publish: true
-date: 2024-12-03
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-03-the-first-level-editor/debug.gif'
 authors:

@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2025-04-22
 title: 'Making a pinball game for Playdate: Part ??, the secret project'
 tags:
   - playdate
@@ -6,8 +8,6 @@ tags:
   - catchadiablos
   - season-two
 excerpt: 'What happened in the last six months?'
-publish: true
-date: 2025-04-22
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-the-secret-project/catchadiablos-key.png'
 authors:

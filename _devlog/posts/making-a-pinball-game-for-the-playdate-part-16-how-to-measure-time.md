@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time
+publish: true
+date: 2026-12-07
 title: 'Making a pinball game for Playdate: Part 16, how to measure time'
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - c
   - performance
 excerpt: How can you measure time on the Playdate with accuracy and precision.
-publish: true
-date: 2026-12-07
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-16-how-to-measure-time/clock.png
 authors:

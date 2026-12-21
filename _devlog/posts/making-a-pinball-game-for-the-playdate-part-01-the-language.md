@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-01
 title: 'Making a pinball game for Playdate: Part 01, the language'
 tags:
   - playdate
@@ -7,8 +9,6 @@ tags:
   - dotmp
   - code
 excerpt: 'Welcome to this December adventure, where I will try to write about the process of our last game, Devils on the Moon pinball. Today I will talk about our choice of programming language for the game.'
-publish: true
-date: 2024-12-01
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-01-the-language/hand-made.jpg
 authors:

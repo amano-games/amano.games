@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-05
 title: 'Making a pinball game for Playdate: Part 05, the spatial partition'
 tags:
   - c
@@ -9,8 +11,6 @@ tags:
   - performance
   - code
 excerpt: '2 Bits image formats.'
-publish: true
-date: 2024-12-05
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-05-the-spatial-partition/02.gif'
 authors:

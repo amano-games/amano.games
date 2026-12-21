@@ -1,13 +1,13 @@
 ---
+publish: true
+date: 2021-06-19
 title: 'The collision stair case'
-excerpt: 'As stated on the previous post, updating all the pieces all the time was a bad idea. We needed to figure out a way to update only the ones that needed to be updated after another block got destroyed. The quick and dirty solution was to check all the pieces inside a bounding box on top of the piece that got destroyed.'
 tags:
   - collisions
   - code
   - playdate
   - pullfrog
-date: 2021-06-19
-publish: true
+excerpt: 'As stated on the previous post, updating all the pieces all the time was a bad idea. We needed to figure out a way to update only the ones that needed to be updated after another block got destroyed. The quick and dirty solution was to check all the pieces inside a bounding box on top of the piece that got destroyed.'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

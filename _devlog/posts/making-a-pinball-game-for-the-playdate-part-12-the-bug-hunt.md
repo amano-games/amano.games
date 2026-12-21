@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2025-12-11
 title: 'Making a pinball game for Playdate: Part 12, the bug hunt'
 tags:
   - playdate
@@ -7,8 +9,6 @@ tags:
   - pinball
   - c
 excerpt: 'Device crashes are one of the worst things about developing for the Playdate, I hope if you are ever in that situation, this helps.'
-publish: true
-date: 2025-12-11
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-12-the-bug-hunt/device-info.png
 authors:

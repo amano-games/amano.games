@@ -1,14 +1,14 @@
 ---
+publish: true
+date: 2021-09-02
 title: 'This kills the frog'
-excerpt: 'After rewriting the physics system for the third time, it was time to start working on more fun stuff. The frog death system™.'
 tags:
   - collisions
   - code
   - playdate
   - pullfrog
   - physics
-date: 2021-09-02
-publish: true
+excerpt: 'After rewriting the physics system for the third time, it was time to start working on more fun stuff. The frog death system™.'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

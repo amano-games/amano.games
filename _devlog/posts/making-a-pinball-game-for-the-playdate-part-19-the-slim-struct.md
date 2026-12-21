@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct
+publish: true
+date: 2026-12-10
 title: 'Making a pinball game for Playdate: Part 19 the slim struct'
 tags:
   - pinball
@@ -10,8 +11,7 @@ tags:
   - animation
   - c
 excerpt: 'How our animation system works and how we made it faster.'
-publish: true
-date: 2026-12-10
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-19-the-slim-struct/fat-structs-animator.excalidraw.png'
 authors:

@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler
+publish: true
+date: 2026-12-02
 title: 'Making a pinball game for Playdate: Part 14, the instrumentation profiler'
 tags:
   - pinball
@@ -10,8 +11,7 @@ tags:
   - performance
   - c
 excerpt: There was no other option but to write our own profiler.
-publish: true
-date: 2026-12-02
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-14-the-profiler/inclusive-vs-exclusive.png
 authors:

@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-10
 title: 'Making a pinball game for Playdate: Part 07, the debugger'
 tags:
   - playdate
@@ -7,8 +9,6 @@ tags:
   - dotmp
   - code
 excerpt: 'Searching for a debugger on Linux'
-publish: true
-date: 2024-12-10
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-07-the-debugger/gdb.png'
 authors:

@@ -1,13 +1,13 @@
 ---
+publish: true
+date: 2023-08-14
 title: 'Let’s finish this'
-excerpt: 'We are back working on Pullfrog! What happened?'
 tags:
   - pullfrog
   - playdate
   - design
   - PICO-8
-date: 2023-08-14
-publish: true
+excerpt: 'We are back working on Pullfrog! What happened?'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

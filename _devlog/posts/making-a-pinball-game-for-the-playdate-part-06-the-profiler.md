@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2024-12-09
 title: 'Making a pinball game for Playdate: Part 06, the profiler'
 tags:
   - playdate
@@ -9,8 +11,6 @@ tags:
   - profiler
   - code
 excerpt: 'Learning how to use a profiler'
-publish: true
-date: 2024-12-09
 cover:
   url: 'https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-06-the-profiler/spall-ss.png'
 authors:

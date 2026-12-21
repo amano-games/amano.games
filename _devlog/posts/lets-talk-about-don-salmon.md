@@ -1,14 +1,14 @@
 ---
+publish: true
+date: 2023-06-31
 title: "Let's talk about Don Salmon"
-excerpt: 'Don salmon, a new platforming game made in Godot and a small update on Pullfrog'
 tags:
   - playdate
   - pullfrog
   - godot
   - don-salmon
   - performance
-date: 2023-06-31
-publish: true
+excerpt: 'Don salmon, a new platforming game made in Godot and a small update on Pullfrog'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

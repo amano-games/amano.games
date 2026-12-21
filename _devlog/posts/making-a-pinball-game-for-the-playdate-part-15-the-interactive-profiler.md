@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler
+publish: true
+date: 2026-12-03
 title: 'Making a pinball game for Playdate: Part 15, the interactive profiler'
 tags:
   - pinball
@@ -10,8 +11,7 @@ tags:
   - profiler
   - performance
 excerpt: We build a profiler tailored to the Playdate and our game.
-publish: true
-date: 2026-12-03
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler/prof-with-graph.gif
 authors:

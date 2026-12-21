@@ -1,12 +1,12 @@
 ---
+publish: true
+date: 2021-08-09
 title: 'On starting a game'
-excerpt: 'A couple of things I would recommend when starting your first game on the Playdate.'
 tags:
   - PICO-8
   - code
   - playdate
-date: 2021-08-09
-publish: true
+excerpt: 'A couple of things I would recommend when starting your first game on the Playdate.'
 authors:
   - name: Mario
     url: 'https://merveilles.town/@mario_afk'

@@ -3,6 +3,7 @@ filters:
     - file.inFolder("_content/manitas")
 formulas:
   title_link: file.asLink(if(title, title, file.basename))
+  cover: if(avatar, link("public" + avatar))
 properties:
   formula.title_link:
     displayName: Title
@@ -23,3 +24,15 @@ views:
     sort:
       - property: order
         direction: ASC
+  - type: cards
+    name: Gallery
+    order:
+      - formula.title_link
+      - subtitle
+      - web
+      - itch
+    sort:
+      - property: order
+        direction: ASC
+    image: formula.cover
+    imageFit: contain

@@ -1,4 +1,6 @@
 ---
+publish: true
+date: 2025-05-26
 title: 'Making a pinball game for Playdate: Part 08, the entities and their components'
 tags:
   - playdate
@@ -8,8 +10,6 @@ tags:
   - c
   - code
 excerpt: 'How do we organize our game entities and their components.'
-publish: true
-date: 2025-05-26
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-08-the-entities-and-their-components/entities-components-cover.png
 authors:

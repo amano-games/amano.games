@@ -4,13 +4,21 @@ filters:
     - file.name == "index"
 formulas:
   slug: file.folder.split("/")[1]
+  name_link: file.asLink(if(name, name, formula.slug))
+  cover: link("public/games/" + formula.slug + ".png")
+  presskit: if(link(file.folder + "/presskit.md").asFile(), link(file.folder + "/presskit.md", "Presskit"))
+  changelog: if(link(file.folder + "/changelog.md").asFile(), link(file.folder + "/changelog.md", "Changelog"))
 properties:
-  note.name:
+  formula.name_link:
     displayName: Name
   formula.slug:
     displayName: Slug
   note.subtitle:
     displayName: Platform
+  formula.presskit:
+    displayName: Presskit
+  formula.changelog:
+    displayName: Changelog
 views:
   - type: table
     name: Games
@@ -18,8 +26,10 @@ views:
       - order
       - featured
       - publish
-      - name
+      - formula.name_link
       - formula.slug
+      - formula.presskit
+      - formula.changelog
       - subtitle
       - badge
       - action
@@ -30,3 +40,18 @@ views:
     sort:
       - property: order
         direction: ASC
+    columnSize:
+      note.badge: 86
+    cardSize: 290
+  - type: cards
+    name: Gallery
+    order:
+      - formula.name_link
+      - subtitle
+      - formula.presskit
+      - formula.changelog
+    sort:
+      - property: order
+        direction: ASC
+    image: formula.cover
+    imageFit: contain

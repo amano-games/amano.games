@@ -1,13 +1,13 @@
 ---
+publish: true
+date: 2021-06-26
 title: 'On "Bouncy" Animation'
-excerpt: 'Another Equally important decision, is choosing which poses you want to emphasize in order to get that reactive feeling when a character interacts with the world.'
 tags:
   - PICO-8
   - animation
   - art
   - pullfrog
-date: 2021-06-26
-publish: true
+excerpt: 'Another Equally important decision, is choosing which poses you want to emphasize in order to get that reactive feeling when a character interacts with the world.'
 authors:
   - name: Jp
     url: https://twitter.com/eljovenpaul

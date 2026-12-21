@@ -3,6 +3,7 @@ filters:
     - file.inFolder("_devlog/posts")
 formulas:
   title_link: file.asLink(if(title, title, file.basename))
+  cover: if(cover.url, cover.url)
 properties:
   formula.title_link:
     displayName: Title
@@ -21,3 +22,14 @@ views:
     columnSize:
       note.publish: 87
       formula.title_link: 507
+  - type: cards
+    name: Gallery
+    order:
+      - formula.title_link
+      - date
+      - publish
+    sort:
+      - property: date
+        direction: DESC
+    image: formula.cover
+    imageFit: cover

@@ -1,5 +1,6 @@
 ---
-s3_path: devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools
+publish: true
+date: 2026-12-01
 title: 'Making a pinball game for Playdate: Part 13, the performance tools'
 tags:
   - pinball
@@ -9,8 +10,7 @@ tags:
   - profiler
   - performance
 excerpt: What tools do you have when you try to optimize a game for the Playdate?
-publish: true
-date: 2026-12-01
+s3_path: devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools
 cover:
   url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-13-the-performance-tools/spall.png
 authors:
