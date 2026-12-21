@@ -1,7 +1,7 @@
 ---
 publish: false
 date: 2026-12-21
-title: Subdividing polygons
+title: 'Making a pinball game for Playdate: Part 21, subdividing polygons'
 tags:
   - pinball
   - dotmp
