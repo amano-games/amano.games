@@ -1,0 +1,1 @@
+Somos un par de amigos haciendo juegos por diversión en nuestro tiempo libre. Nos gusta jugar con pequeñas y divertidas ideas, combinar mecánicas, descubrir buen game feel y experimentar con diferente estilos de arte.

@@ -1,0 +1,1 @@
+We're a couple of friends making games during our free time. We like to play with small but fun ideas, come up with mechanic mash-ups, discover good game feel, and experiment with different art and development styles.

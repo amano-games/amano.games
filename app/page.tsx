@@ -10,7 +10,7 @@ import AboutUs from 'components/about-us';
 import Contact from 'components/contact';
 import NewsletterSignup from 'components/newsletter-signup';
 
-import { getManitas, getGames, getAboutUs } from 'utils/notion';
+import { getManitas, getGames, getAboutUs } from 'lib/content';
 import { createMetadata } from 'lib/metadata';
 
 import './styles.css';
@@ -50,7 +50,7 @@ export default async function Home() {
           games={games}
           className="p-home-section p-home-games-section -inverted"
         />
-        <AboutUs manitas={manitas} aboutUs={aboutUs[0]} />
+        <AboutUs manitas={manitas} aboutUs={aboutUs} />
         <Contact />
       </main>
       <Footer showSocial={false} />

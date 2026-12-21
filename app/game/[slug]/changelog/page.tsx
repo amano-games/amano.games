@@ -1,8 +1,8 @@
 import Markdown from 'components/markdown';
 import { createMetadata } from 'lib/metadata';
+import { getChangelog } from 'lib/content';
 import { gameBySlug } from 'lib/game';
 import { url } from 'lib/site';
-import { getChangelog } from 'utils/notion';
 
 import './styles.css';
 
@@ -21,11 +21,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const [game, changelog] = await Promise.all([
+  const [game, changelogText] = await Promise.all([
     gameBySlug(slug),
     getChangelog(slug),
   ]);
-  const changelogText = changelog ? changelog.join('\n\n') : null;
   const firstSection = changelogText
     ? toMetaDescription(changelogText.split('\n---\n')[0].trim())
     : undefined;
@@ -40,11 +39,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function GameChangelog({ params }: Props) {
   const { slug } = await params;
-  const [game, changelog] = await Promise.all([
+  const [game, changelogText] = await Promise.all([
     gameBySlug(slug),
     getChangelog(slug),
   ]);
-  const changelogText = changelog ? changelog.join('\n\n') : null;
 
   return (
     <section className="p-game-changelog">

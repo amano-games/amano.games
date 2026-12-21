@@ -8,4 +8,5 @@ export type Manita = {
   twitter?: string | null;
   mastodon?: string | null;
   instagram?: string | null;
+  order?: number;
 };

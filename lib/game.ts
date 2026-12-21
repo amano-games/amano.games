@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { getGames } from 'utils/notion';
+import { getGames } from 'lib/content';
 import type { Game } from 'types/game';
 
 export async function gameStaticParams() {

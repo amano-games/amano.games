@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
-import { getAboutUs } from 'utils/notion';
-import { presskitBySlugGet, isEnoent } from 'lib/api';
+import { isEnoent } from 'lib/api';
+import { getAboutUs, presskitBySlugGet } from 'lib/content';
 import { getImageMeta, getAssetMeta } from 'lib/assets';
 import { createMetadata } from 'lib/metadata';
 import { gameBySlug } from 'lib/game';
@@ -146,7 +146,7 @@ export default async function PresskitPage({ params }: Props) {
         </div>
       </header>
       <div className="p-presskit-wrapper wrapper">
-        <PresskitInfo {...presskit} title={game.name} aboutDev={aboutUs[0]} />
+        <PresskitInfo {...presskit} title={game.name} aboutDev={aboutUs} />
         <PresskitAssets
           videos={presskit.videos}
           assets={presskit.assets}

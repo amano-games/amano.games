@@ -69,7 +69,8 @@
 }
 
 .c-comment-badge:hover {
-  color: var(--yellow);
+  color: var(--black);
+  background-color: var(--yellow);
 }
 
 .c-comment-timestamp {

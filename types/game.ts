@@ -18,4 +18,5 @@ export type Game = {
   featured?: boolean;
   show_links?: boolean;
   publish?: boolean;
+  order?: number;
 };
