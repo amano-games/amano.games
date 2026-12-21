@@ -8,6 +8,18 @@ properties:
   formula.title_link:
     displayName: Title
 views:
+  - type: cards
+    name: Gallery
+    order:
+      - formula.title_link
+      - subtitle
+      - web
+      - itch
+    sort:
+      - property: order
+        direction: ASC
+    image: formula.cover
+    imageFit: contain
   - type: table
     name: Manitas
     order:
@@ -24,15 +36,3 @@ views:
     sort:
       - property: order
         direction: ASC
-  - type: cards
-    name: Gallery
-    order:
-      - formula.title_link
-      - subtitle
-      - web
-      - itch
-    sort:
-      - property: order
-        direction: ASC
-    image: formula.cover
-    imageFit: contain

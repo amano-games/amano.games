@@ -20,6 +20,18 @@ properties:
   formula.changelog:
     displayName: Changelog
 views:
+  - type: cards
+    name: Gallery
+    order:
+      - formula.name_link
+      - subtitle
+      - formula.presskit
+      - formula.changelog
+    sort:
+      - property: order
+        direction: ASC
+    image: formula.cover
+    imageFit: contain
   - type: table
     name: Games
     order:
@@ -43,15 +55,3 @@ views:
     columnSize:
       note.badge: 86
     cardSize: 290
-  - type: cards
-    name: Gallery
-    order:
-      - formula.name_link
-      - subtitle
-      - formula.presskit
-      - formula.changelog
-    sort:
-      - property: order
-        direction: ASC
-    image: formula.cover
-    imageFit: contain
