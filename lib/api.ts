@@ -15,8 +15,29 @@ export function isEnoent(error: unknown) {
   );
 }
 
+// A post is either a single file `<slug>.md` or a folder `<slug>/index.md`
+// (so its images can sit next to it). The folder wins if both exist.
+function postPathGet(slug: string) {
+  const folderPath = join(postsDirectory, slug, 'index.md');
+  if (fs.existsSync(folderPath)) {
+    return folderPath;
+  }
+  return join(postsDirectory, `${slug}.md`);
+}
+
 export function postsAllSlugsGet() {
-  return fs.readdirSync(postsDirectory).filter((file) => file.endsWith('.md'));
+  const slugs = new Set<string>();
+  fs.readdirSync(postsDirectory, { withFileTypes: true }).forEach((entry) => {
+    if (entry.isFile() && entry.name.endsWith('.md')) {
+      slugs.add(entry.name.replace(/\.md$/, ''));
+    } else if (
+      entry.isDirectory() &&
+      fs.existsSync(join(postsDirectory, entry.name, 'index.md'))
+    ) {
+      slugs.add(entry.name);
+    }
+  });
+  return [...slugs];
 }
 
 // Normalize post dates to YYYY/MM/DD.
@@ -36,7 +57,7 @@ export function postBySlugGet<T extends PostField>(
   fields: T[] = [] as T[]
 ): Pick<Post, T> {
   const realSlug = slug.replace(/\.md$/, '');
-  const fullPath = join(postsDirectory, `${realSlug}.md`);
+  const fullPath = postPathGet(realSlug);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents);
 
