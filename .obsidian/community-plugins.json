@@ -3,5 +3,6 @@
   "tldraw",
   "obsidian-linter",
   "media-to-s3",
-  "shiki-highlighter"
+  "shiki-highlighter",
+  "obsidian-excalidraw-plugin"
 ]
