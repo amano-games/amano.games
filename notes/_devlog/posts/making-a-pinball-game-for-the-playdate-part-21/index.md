@@ -29,9 +29,37 @@ If you enjoy this article, consider [wishlisting our game on Steam!](https://st
 
 ---
 
-One thing I was pretty confident about was my broad phase collision detection, but after measuring how much it was taking I realized there where some improvements I could do.
+One thing I was pretty confident about was my [broad phase collision detection](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-05-the-spatial-partition), but after [measuring how much frame time](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-15-the-interactive-profiler) it was taking I realized there where some improvements I could do.
 
-How we author the pinball table is that Jp or I start adding colliders to the table, a lot of them are polygons and it would be really annoying if you had to make sure all your polygons are concave while you are designing.
+## Authoring geometry
+
+To design the pinball table layout we use [Tiled](https://www.mapeditor.org/), as I [wrote previously](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-03-the-first-level-editor), something we had with the first tool we used, the [Code & Web Phyisics Editor](https://www.codeandweb.com/physicseditor), was that it automatically subdivided polygons on export making sure they are convex polygons.
+
+This is important because it's way easier and faster to check collision between convex polygons than concave.
+
+When we migrated to Tiled I used their JS API and [this library](https://github.com/schteppe/poly-decomp.js) to auto subdivide the polygons in a similar way we where used to.
+
+But when we started working on the secret Catchadiablos Pinball game I didn't want to copy over the whole JS plugin I made for Tiled because it was supposed to be a quick and dirty setup that I would eventually migrate away from. So I figured it couldn't be too hard to do it in C.
+
+## How to decompose a polygon
+
+Subdividing a polygon in to convex sub-polygons is called polygon decomposition or convex partitioning, and there are a ton of algorithms with various results. As the plan was for me to implement the algorithm and mantain it I wanted something simple.
+
+Luckily [Real-Time Collision Detection by Christer Ericson](https://realtimecollisiondetection.net/books/rtcd/) is here for the rescue, again. One algorithm the book recomends is to start triangulating by [ear cutting](https://en.wikipedia.org/wiki/Polygon_triangulation#Ear_clipping_method).
+
+![[ear-clipping.svg]]
+
+An ear is when one edge between to vertices is completely inside a polygon. And every simple non triangle polygon has at least two ears.
+
+So you can **cut** the first ear, find the next one and repeat until you have a list of triangles instead of a polygon.
+
+It get's a little more complicated if you have polygons with holes but we didn't so It didn't matter for us.
+
+Something that I didn't have the intuition when starting the project is that testing triangles vs testing a convex polygons is not always cheaper and can even be slower so the next step is to convert that list of triangles in to convex polygons.
+
+One way to do it is with the Hertel–Mehlhorn algorithm that once you have a list of triangles you check each triangle diagonal and if you can remove it without creating a concave polygon, you remove it.
+
+Jp or I start adding colliders to the table, a lot of them are polygons and it would be really annoying if you had to make sure all your polygons are concave while you are designing.
 
 We came from another tool that automatically subdivides the polygons and makes sure they are all concave. But when we started using Tiled we lost that functionality and I had to do something myself. For a while I was using a JavaScript library to subdivide the polygons but after some time I decided to do it in C. In part to simplify in part just to learn how you do that.
 

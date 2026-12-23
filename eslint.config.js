@@ -25,7 +25,7 @@ export default defineConfig([
     '.git/',
     '.next/',
     '.netlify/',
-    '.obsidian/',
+    'notes/.obsidian/',
     '**/*.d.ts',
   ]),
   ...tseslint.configs.recommended.map((config) => ({

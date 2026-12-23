@@ -1,5 +1,4 @@
 {
-  "userIgnoreFilters": ["node_modules/"],
   "defaultViewMode": "source",
   "livePreview": false
 }

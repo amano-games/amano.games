@@ -7,9 +7,9 @@ import type { Game } from 'types/game';
 import type { Manita } from 'types/manita';
 import type { Presskit, PresskitField } from 'types/presskit';
 
-const gamesDirectory = join(process.cwd(), '_games');
-const manitasDirectory = join(process.cwd(), '_content', 'manitas');
-const contentDirectory = join(process.cwd(), '_content', 'site');
+const gamesDirectory = join(process.cwd(), 'notes', '_games');
+const manitasDirectory = join(process.cwd(), 'notes', '_content', 'manitas');
+const contentDirectory = join(process.cwd(), 'notes', '_content', 'site');
 
 function readMarkdown(path: string) {
   return matter(fs.readFileSync(path, 'utf8'));
