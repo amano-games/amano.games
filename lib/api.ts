@@ -52,11 +52,20 @@ function postDateNormalize(value: unknown): string {
   return String(value).replace(/-/g, '/');
 }
 
+function slugDecode(slug: string) {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
 export function postBySlugGet<T extends PostField>(
   slug: string,
   fields: T[] = [] as T[]
 ): Pick<Post, T> {
-  const realSlug = slug.replace(/\.md$/, '');
+  // Route params can arrive still URL-encoded (e.g. `??` as `%3F%3F`).
+  const realSlug = slugDecode(slug).replace(/\.md$/, '');
   const fullPath = postPathGet(realSlug);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents);
