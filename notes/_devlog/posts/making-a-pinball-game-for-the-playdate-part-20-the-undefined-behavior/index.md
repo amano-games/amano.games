@@ -197,4 +197,12 @@ bool poly_is_convex(v2 *verts, int count);
 
 This ended up saving another **1ms** of frame time, getting us a little closer to 50FPS on rev A Playdates.
 
-We where almost done optimizing, but meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
+We where almost done optimizing, but would continue in the [next adventure](https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons), but meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
+
+---
+
+## Update 22/10/2026
+
+As [Sébastien pointed out](https://mastodon.gamedev.place/@seb_degraff/117772863225982128), UBSan doesn't catch the type punning example! I assumed that it would once I learned it was a Undefined behavior.
+
+You can catch it with the new [TypeSanitizer](https://clang.llvm.org/docs/TypeSanitizer.html) but seems quite new so I don't know how good it works.
