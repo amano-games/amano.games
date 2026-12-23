@@ -1,4 +1,5 @@
 {
   "defaultViewMode": "source",
-  "livePreview": false
+  "livePreview": false,
+  "alwaysUpdateLinks": true
 }
