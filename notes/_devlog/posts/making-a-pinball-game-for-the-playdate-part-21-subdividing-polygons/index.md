@@ -11,7 +11,7 @@ tags:
   - performance
   - c
 cover:
-  url:
+  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/poly-decomp-cover.jpg
 authors:
   - name: Mario
     url: https://merveilles.town/@mario_afk
@@ -47,7 +47,7 @@ Subdividing a polygon into convex sub-polygons is called _polygon decomposition_
 
 Luckily [Real-Time Collision Detection by Christer Ericson](https://realtimecollisiondetection.net/books/rtcd/) is here for the rescue, again. One algorithm the book recommends is to start triangulating by [ear clipping](https://en.wikipedia.org/wiki/Polygon_triangulation#Ear_clipping_method).
 
-![[ear-clipping.svg]]
+![ear-clipping.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/ear-clipping.svg)
 
 An ear is when one edge between two vertices is completely inside a polygon. And every simple non triangle polygon has at least two ears.
 
@@ -59,7 +59,7 @@ Something that I didn't have the intuition when starting the project is that tes
 
 One way to do it is with the [Hertel–Mehlhorn](https://link.springer.com/chapter/10.1007/3-540-12689-9_105) algorithm that once you have a list of triangles you check each triangle diagonal and if you can remove it without creating a concave polygon, you remove it.
 
-![[decomp-01.mp4.mp4]]
+![decomp-01.mp4.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/decomp-01.mp4.mp4)
 
 And for a while this worked really well.
 
@@ -71,17 +71,17 @@ Sometimes our game would slow down because a single cell in our grid partition c
 
 I quickly made a tool to help us visualize this.
 
-![[grid-heatmap.mp4.mp4]]
+![grid-heatmap.mp4.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/grid-heatmap.mp4.mp4)
 
 It's not the easiest tool to visualize but it was good enough to find saturated cells.
 
 After reviewing the areas with the saturated grid cells we found out that this was caused by polygons that were being subdivided in a non optimal way for our physics engine. Like this one.
 
-![[decomp-02.mp4.mp4]]
+![decomp-02.mp4.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/decomp-02.mp4.mp4)
 
 Another problem was that if we had a really long polygon it occupied a lot of cells in the grid, so when the ball was checking one cell grid it ended up checking more polygons than what it needed to.
 
-![[decomp-03.mp4.mp4]]
+![decomp-03.mp4.mp4](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/decomp-03.mp4.mp4)
 
 So we had a couple of options, we could spend some time implementing a different algorithm to subdivide the polygons in a more optimal way or we could just subdivide them amano®.
 
@@ -99,7 +99,7 @@ Something that I had to handle from the start is what do we do when we subdivide
 
 The polygon is the _collision shape_ of a _rigid body_ which is a _component_ of an _entity_. When we subdivide the polygon we can store it in the same rigid body therefore having an array of collision shapes per rigid body, or making a new entity and putting the new polygon there.
 
-![[entity-decomposition.excalidraw.svg]]
+![entity-decomposition.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/entity-decomposition.excalidraw.svg)
 
 At first making a new entity sounded like the simplest option but it has a couple of drawbacks. We have a unique Id that comes from Tiled, so generating a new entity would mean also generating a new ID and any connection that happened based on the ID would be lost or needed to be handled.
 
@@ -164,7 +164,7 @@ And it paid off, so for this round of optimizations I started to look around pla
 
 Something that is obvious in hindsight is that when we are doing the grid check we already have the bounding box of the ball and the bounding box of the collision shape of the rigid body. We calculate that box to store the rigid bodies in the grid. So we could use that information to test the bounding boxes first.
 
-![[grid-check.excalidraw.svg]]
+![grid-check.excalidraw.svg](https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/grid-check.excalidraw.svg)
 
 What I was doing was to grab all shapes that overlapped the grid cells the ball overlapped and then do the narrow collision check with each one.
 
