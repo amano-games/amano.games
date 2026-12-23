@@ -197,4 +197,4 @@ bool poly_is_convex(v2 *verts, int count);
 
 This ended up saving another **1ms** of frame time, getting us a little closer to 50FPS on rev A Playdates.
 
-We where almost done optimizing but the biggest gain came from the next adventure, but meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
+We where almost done optimizing, but meanwhile remember to [wishlist the game on Steam](https://store.steampowered.com/app/4502910/Devils_on_the_Moon_Pinball/).
