@@ -4,9 +4,13 @@ filters:
 formulas:
   title_link: file.asLink(if(title, title, file.basename))
   cover: if(cover.url, cover.url)
+  slug: if(file.basename == "index", file.folder.split("/")[2], file.basename)
+  url: link("https://amano.games/devlog/" + formula.slug, "Open")
 properties:
   formula.title_link:
     displayName: Title
+  formula.url:
+    displayName: URL
 views:
   - type: table
     name: View
@@ -16,6 +20,7 @@ views:
       - formula.title_link
       - excerpt
       - tags
+      - formula.url
     sort:
       - property: date
         direction: DESC
