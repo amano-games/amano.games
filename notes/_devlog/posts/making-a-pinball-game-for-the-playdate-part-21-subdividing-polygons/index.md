@@ -19,7 +19,7 @@ authors:
 mastodon:
   host: merveilles.town
   username: mario_afk
-  postId: ''
+  postId: '117833493739759741'
 s3_path: devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons
 ---
 
