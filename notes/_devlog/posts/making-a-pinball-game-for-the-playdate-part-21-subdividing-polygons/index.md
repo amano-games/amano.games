@@ -1,8 +1,8 @@
 ---
-publish: false
+publish: true
 title: 'Making a pinball game for Playdate: Part 21, subdividing polygons'
-date: 2026-12-21
-excerpt: Improve performance by doing some things amano.
+date: 2026-12-22
+excerpt: Improve performance by doing dividing polygons amano.
 tags:
   - pinball
   - dotmp
