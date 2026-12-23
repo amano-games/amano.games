@@ -11,7 +11,7 @@ tags:
   - performance
   - c
 cover:
-  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/poly-decomp-cover.jpg
+  url: https://media.amano.games/devlog/making-a-pinball-game-for-the-playdate-part-21-subdividing-polygons/poly-decomp-cover.png
 authors:
   - name: Mario
     url: https://merveilles.town/@mario_afk
