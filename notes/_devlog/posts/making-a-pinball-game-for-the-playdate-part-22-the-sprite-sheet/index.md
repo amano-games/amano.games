@@ -52,3 +52,13 @@ struct tex_rec sprite = {
 ```
 
 ![[sprite-sheet-info.gif]]
+
+Every time I typed a code similar to this I cringed a little, but when you are in the middle of making a game sometimes it's easier to be sloppy with your code.
+
+The main problem is the hardcoded assumption that all sprites sheets would be a horizontal strip, that made sense when we started the project because it felt like the most natural way to see an animation, reading direction and all that.
+
+But computers don't care about what feels more natural to us, and something happens when we try to visualize how the memory behaves in this situation.
+
+Memory is layed out in a linear array
+
+![[sprite-sheet-memory.gif]]
